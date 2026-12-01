@@ -2,11 +2,13 @@
 Contributors: Rmanaf
 Tags: redirection, redirector, external link, open graph, preview
 Requires at least: 4.7
-Tested up to: 6.2
-Stable tag: 1.0.0
+Tested up to: 7.1.4
+Stable tag: 1.1.0
 License: MIT License
 
 == Description ==
+
+[English](https://github.com/Rmanaf/wp-redirection-pro/blob/main/README.md) | [فارسی](https://github.com/Rmanaf/wp-redirection-pro/blob/main/README.fa.md) | [Русский](https://github.com/Rmanaf/wp-redirection-pro/blob/main/README.ru.md) | [简体中文](https://github.com/Rmanaf/wp-redirection-pro/blob/main/README.zh-CN.md) | [Nederlands](https://github.com/Rmanaf/wp-redirection-pro/blob/main/README.nl.md)
 
 Redirection PRO is a plugin that enhances your WordPress website by fetching and displaying the link preview for each external link. It also creates a gateway for redirection that informs the user that they are leaving your website. It helps you improve the SEO performance of your website by preventing the user from opening broken external links through your website. This way, you can avoid losing traffic and ranking due to 404 errors and bad user experience.
 
@@ -45,3 +47,9 @@ Redirection PRO is a plugin that enhances your WordPress website by fetching and
 == License ==
 
 Redirection PRO is released under the MIT License.
+
+== Screenshots ==
+
+1. Open Graph Link Preview
+2. Link Graph (Outbound)
+3. Link Graph (Inbound)

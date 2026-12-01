@@ -1,0 +1,470 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Redirection PRO 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/redirection-pro/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: redirection-pro\n"
+
+#: includes/class-async-http-agent.php:153
+msgid "Every 90 seconds"
+msgstr "每 90 秒"
+
+#: includes/class-async-http-table.php:48
+msgid "From"
+msgstr "来源"
+
+#: includes/class-async-http-table.php:49
+msgid "To"
+msgstr "目标"
+
+#: includes/class-async-http-table.php:50
+msgid "Start"
+msgstr "开始时间"
+
+#: includes/class-async-http-table.php:51
+msgid "Status"
+msgstr "状态"
+
+#: includes/class-async-http-table.php:164 includes/class-options.php:738
+msgid "Delete"
+msgstr "删除"
+
+#: includes/class-async-http-table.php:202
+msgid "View Page"
+msgstr "查看页面"
+
+#: includes/class-async-http-table.php:207
+msgid "View Target"
+msgstr "查看目标"
+
+#: includes/class-async-http-table.php:278
+msgid "Pending..."
+msgstr "等待中..."
+
+#: includes/class-core.php:523
+msgid "Oops! Something went wrong!"
+msgstr "糟糕！出现了问题！"
+
+#: includes/class-core.php:528
+msgid "You will be redirected to %1$s in %2$s seconds."
+msgstr "%2$s 秒后将跳转到 %1$s。"
+
+#: includes/class-link-graph.php:88 includes/class-link-graph.php:114
+msgid "You are not allowed to do that."
+msgstr "您无权执行此操作。"
+
+#: includes/class-link-graph.php:206
+msgid "Redirection PRO — Link Graph"
+msgstr "Redirection PRO — 链接图"
+
+#: includes/class-link-graph.php:207 includes/class-link-graph.php:647 includes/class-options.php:694
+msgid "Link Graph"
+msgstr "链接图"
+
+#: includes/class-link-graph.php:252
+msgid "Loading link graph…"
+msgstr "正在加载链接图…"
+
+#: includes/class-link-graph.php:253
+msgid "The link graph is empty. Publish some pages first."
+msgstr "链接图为空。请先发布一些页面。"
+
+#: includes/class-link-graph.php:254 includes/class-queue-widget.php:143 includes/class-queue-widget.php:248
+msgid "Pending"
+msgstr "等待中"
+
+#: includes/class-link-graph.php:255 includes/class-queue-widget.php:144 includes/class-queue-widget.php:251
+msgid "Error"
+msgstr "错误"
+
+#: includes/class-link-graph.php:256
+msgid "OK"
+msgstr "正常"
+
+#: includes/class-link-graph.php:257
+msgid "outgoing links"
+msgstr "外链"
+
+#: includes/class-link-graph.php:642 includes/class-options.php:169 includes/class-options.php:170 includes/class-options.php:858 includes/class-options.php:907
+msgid "Redirection PRO"
+msgstr "Redirection PRO"
+
+#: includes/class-link-graph.php:645 includes/class-options.php:692
+msgid "General Settings"
+msgstr "常规设置"
+
+#: includes/class-link-graph.php:646 includes/class-options.php:180 includes/class-options.php:181 includes/class-options.php:693
+msgid "Queue"
+msgstr "队列"
+
+#: includes/class-link-graph.php:652
+msgid "Link graph dendrogram. Drag to pan, scroll to zoom."
+msgstr "链接图树状视图。拖动以平移，滚动以缩放。"
+
+#: includes/class-link-graph.php:658
+msgid "Graph view"
+msgstr "图表视图"
+
+#: includes/class-link-graph.php:660
+msgid "Outbound"
+msgstr "出站"
+
+#: includes/class-link-graph.php:662
+msgid "Inbound"
+msgstr "入站"
+
+#: includes/class-link-graph.php:665
+msgid "Drag to pan · Scroll to zoom"
+msgstr "拖动以平移 · 滚动以缩放"
+
+#: includes/class-link-graph.php:669
+msgid "Toggle queue status panel"
+msgstr "切换队列状态面板"
+
+#: includes/class-link-graph.php:676
+msgid "Enter full screen"
+msgstr "进入全屏"
+
+#: includes/class-options.php:256
+msgid "Overview"
+msgstr "概览"
+
+#: includes/class-options.php:262
+msgid "What does Redirection PRO do?"
+msgstr "Redirection PRO 有什么作用？"
+
+#: includes/class-options.php:263
+msgid "Every time a visitor clicks an external link on your site, they leave your website entirely — often without realizing it, and sometimes to a page that no longer exists. Redirection PRO sits between your content and those outside links, giving you control over the moment a visitor leaves your site."
+msgstr "访问者每次点击您网站上的外部链接，都会离开您的网站——他们往往没有意识到这一点，有时还会进入已不存在的页面。Redirection PRO 位于您的内容与外部链接之间，让您能够掌控访问者离开网站的时机。"
+
+#: includes/class-options.php:264
+msgid "Effect on SEO and user experience"
+msgstr "对 SEO 和用户体验的影响"
+
+#: includes/class-options.php:265
+msgid "Replacing external links keeps visitors and crawlers on your domain, and link obfuscation prevents search engines from indexing the raw destinations. Keep in mind that search engines value genuine outgoing references, so if a site is important to cite, add it to the Trusted Domains list and leave its links untouched — this is why the option ships disabled by default. For visitors, the redirect page acts as a friendly signpost: it tells them they are leaving your site, shows the destination, and gives them a moment to cancel, while link previews surface the destination title, image, and description on hover so they can judge a link before clicking it."
+msgstr "替换外部链接可以让访问者和爬虫留在您的域名内，链接混淆则可防止搜索引擎索引原始目标地址。请注意，搜索引擎重视真实的外部引用；若要引用重要网站，请将其加入“信任的域名”并保留其链接不变——因此此选项默认关闭。对于访问者，跳转页面会友好地提示他们即将离开、显示目标地址并提供取消机会；悬停链接预览还会展示目标页面的标题、图片和描述。"
+
+#: includes/class-options.php:272 includes/class-options.php:281
+msgid "Recommended Setup"
+msgstr "推荐设置"
+
+#: includes/class-options.php:282
+msgid "Enable Replace External Links and the countdown redirection page."
+msgstr "启用外部链接替换和倒计时跳转页面。"
+
+#: includes/class-options.php:283
+msgid "Keep Server-Side Redirection off, so visitors always see the signpost."
+msgstr "关闭服务器端跳转，让访问者始终看到提示页面。"
+
+#: includes/class-options.php:284
+msgid "Add any domains you fully trust (such as your own network of sites) to Trusted Domains."
+msgstr "将您完全信任的域名（例如自己的站点网络）添加到“信任的域名”。"
+
+#: includes/class-options.php:285
+msgid "Leave Open Graph and Link Preview enabled, so visitors get the richest possible hover experience."
+msgstr "保持启用 Open Graph 和链接预览，为访问者提供更丰富的悬停体验。"
+
+#: includes/class-options.php:292 includes/class-options.php:296
+msgid "What is Open Graph?"
+msgstr "什么是 Open Graph？"
+
+#: includes/class-options.php:297
+msgid "Open Graph is a protocol created by Facebook that lets any web page describe itself with a few standard meta tags placed in its HTML head. When a page supports Open Graph, it declares a title, a description, and an image that social networks and other tools can read to render a rich card for the link instead of a bare URL."
+msgstr "Open Graph 是由 Facebook 创建的协议，网页可通过放在 HTML head 中的标准元标签来描述自身。支持 Open Graph 的页面会声明标题、描述和图片，社交网络及其他工具可据此显示丰富的链接卡片，而不只是普通网址。"
+
+#: includes/class-options.php:307
+msgid "For more information:"
+msgstr "更多信息："
+
+#: includes/class-options.php:309
+msgid "Plugin page on WordPress.org"
+msgstr "WordPress.org 上的插件页面"
+
+#: includes/class-options.php:311
+msgid "Support forum"
+msgstr "支持论坛"
+
+#: includes/class-options.php:406 includes/class-options.php:1016
+msgid "Redirection Page"
+msgstr "跳转页面"
+
+#: includes/class-options.php:434
+msgid "Redirectingâ€¦"
+msgstr "正在跳转…"
+
+#: includes/class-options.php:577
+msgid "Your input for trusted domains is not valid. Please enter domains or IPs in each line, and you can add comments by starting a line with #."
+msgstr "信任域名输入无效。请每行输入一个域名或 IP 地址；如需添加注释，请以 # 开头。"
+
+#: includes/class-options.php:766
+msgid "Settings"
+msgstr "设置"
+
+#: includes/class-options.php:840
+msgid "Search"
+msgstr "搜索"
+
+#: includes/class-options.php:925
+msgid "Replace External Links"
+msgstr "替换外部链接"
+
+#: includes/class-options.php:934
+msgid "Enable external link replacement"
+msgstr "启用外部链接替换"
+
+#: includes/class-options.php:938
+msgid "Enable this option to automatically replace external links on the page with internal links. Each internal link will include a parameter used for redirecting users to the corresponding external URL. Not recommended if SEO is a priority for your site."
+msgstr "启用此选项后，页面中的外部链接会自动替换为内部链接。每个内部链接都包含一个用于将用户跳转到相应外部网址的参数。如果 SEO 是网站的优先事项，则不建议启用。"
+
+#: includes/class-options.php:948
+msgid "Distort External Links"
+msgstr "混淆外部链接"
+
+#: includes/class-options.php:958
+msgid "Apply link obfuscation to external links."
+msgstr "对外部链接应用链接混淆。"
+
+#: includes/class-options.php:964
+msgid "This can prevent search engines from easily discovering external links on your website, but it may have negative implications for SEO."
+msgstr "这可以让搜索引擎更难发现您网站上的外部链接，但可能会对 SEO 产生负面影响。"
+
+#: includes/class-options.php:974
+msgid "Trusted Domains"
+msgstr "信任的域名"
+
+#: includes/class-options.php:983
+msgid "Enter each domain or IP address on a new line, without the scheme (e.g., http:// or https://), subdomain, or path — only the root domain (e.g., example.com). You can add comments by starting a line with #."
+msgstr "每行输入一个域名或 IP 地址，不要包含协议（例如 http:// 或 https://）、子域名或路径——只填写根域名（例如 example.com）。如需添加注释，请以 # 开头。"
+
+#: includes/class-options.php:994
+msgid "Redirection Settings"
+msgstr "跳转设置"
+
+#: includes/class-options.php:997
+msgid "Configure the redirection behavior for external links. Choose the redirection page containing a countdown timer, set the initial timer value, and optionally enable direct redirection without displaying the countdown page to visitors."
+msgstr "配置外部链接的跳转行为。选择包含倒计时的跳转页面，设置计时器初始值，并可选择启用直接跳转而不向访问者显示倒计时页面。"
+
+#: includes/class-options.php:1003
+msgid "Server-Side Redirection"
+msgstr "服务器端跳转"
+
+#: includes/class-options.php:1007
+msgid "Redirect before the page loads"
+msgstr "在页面加载前跳转"
+
+#: includes/class-options.php:1009
+msgid "If enabled, the redirection will happen before the page finishes loading. If disabled, the countdown page will be displayed."
+msgstr "启用后，跳转会在页面加载完成前发生。禁用后，将显示倒计时页面。"
+
+#: includes/class-options.php:1020
+msgid "Select a page"
+msgstr "选择页面"
+
+#: includes/class-options.php:1026
+msgid "Select a page to display the countdown timer before redirection (if server-side redirection is disabled). The page must contain the timer shortcode:"
+msgstr "选择一个页面，在跳转前显示倒计时（服务器端跳转关闭时）。该页面必须包含计时器短代码："
+
+#: includes/class-options.php:1034
+msgid "Countdown Timer (seconds)"
+msgstr "倒计时（秒）"
+
+#: includes/class-options.php:1039
+msgid "Set the duration of the countdown timer between 3 and 15 seconds."
+msgstr "将倒计时持续时间设置为 3 到 15 秒。"
+
+#: includes/class-options.php:1048
+msgid "Link Preview Settings"
+msgstr "链接预览设置"
+
+#: includes/class-options.php:1051
+msgid "Customize the appearance and behavior of link previews using Tippy.js. Configure the theme, animation, and delay for the previews, and control whether Open Graph data (title, description, and image) is displayed when hovering over links."
+msgstr "使用 Tippy.js 自定义链接预览的外观和行为。配置主题、动画和延迟，并控制悬停链接时是否显示 Open Graph 数据（标题、描述和图片）。"
+
+#: includes/class-options.php:1058
+msgid "Open Graph"
+msgstr "Open Graph"
+
+#: includes/class-options.php:1064
+msgid "Retrieve Open Graph information"
+msgstr "获取 Open Graph 信息"
+
+#: includes/class-options.php:1067
+msgid "Enable this option to automatically fetch the Open Graph title, image, and description of external links."
+msgstr "启用此选项后，会自动获取外部链接的 Open Graph 标题、图片和描述。"
+
+#: includes/class-options.php:1074
+msgid "Enable Link Preview"
+msgstr "启用链接预览"
+
+#: includes/class-options.php:1080
+msgid "Enables link preview on mouse hover."
+msgstr "启用鼠标悬停时的链接预览。"
+
+#: includes/class-options.php:1087
+msgid "Theme"
+msgstr "主题"
+
+#: includes/class-options.php:1103
+msgid "Animation"
+msgstr "动画"
+
+#: includes/class-options.php:1108
+msgid "Fade"
+msgstr "淡出"
+
+#: includes/class-options.php:1111
+msgid "Shift Away"
+msgstr "向外移动"
+
+#: includes/class-options.php:1114
+msgid "Shift Toward"
+msgstr "向内移动"
+
+#: includes/class-options.php:1117
+msgid "Scale"
+msgstr "缩放"
+
+#: includes/class-options.php:1120
+msgid "Perspective"
+msgstr "透视"
+
+#: includes/class-options.php:1128
+msgid "Delay"
+msgstr "延迟"
+
+#: includes/class-options.php:1133
+msgid "The delay for displaying the link preview, in milliseconds."
+msgstr "显示链接预览前的延迟时间，单位为毫秒。"
+
+#: includes/class-options.php:1143
+msgid "Asset Control"
+msgstr "资源控制"
+
+#: includes/class-options.php:1146
+msgid "Manage the assets used by the plugin, such as Tippy.js and Popper.js, to avoid conflicts with other plugins. Enable or disable Tippy.js and Popper.js based on your requirements."
+msgstr "管理插件使用的资源（例如 Tippy.js 和 Popper.js），以避免与其他插件冲突。可根据需要启用或禁用这些资源。"
+
+#: includes/class-options.php:1153
+msgid "Tippy.js"
+msgstr "Tippy.js"
+
+#: includes/class-options.php:1158
+msgid "Enqueue Tippy.js"
+msgstr "加载 Tippy.js"
+
+#: includes/class-options.php:1161
+msgid "Disable this option if Tippy.js is already present in your theme or other plugins."
+msgstr "如果主题或其他插件已加载 Tippy.js，请禁用此选项。"
+
+#: includes/class-options.php:1169
+msgid "Popper.js"
+msgstr "Popper.js"
+
+#: includes/class-options.php:1175
+msgid "Enqueue Popper.js"
+msgstr "加载 Popper.js"
+
+#: includes/class-options.php:1178
+msgid "Disable this option if Popper.js is already present in your theme or other plugins."
+msgstr "如果主题或其他插件已加载 Popper.js，请禁用此选项。"
+
+#: includes/class-options.php:1188
+msgid "Cache Control"
+msgstr "缓存控制"
+
+#: includes/class-options.php:1191
+msgid "Manage the data cached by the plugin, such as response headers and Open Graph data."
+msgstr "管理插件缓存的数据，例如响应标头和 Open Graph 数据。"
+
+#: includes/class-options.php:1198
+msgid "Cache Duration"
+msgstr "缓存时长"
+
+#: includes/class-options.php:1204
+msgid "1 Day"
+msgstr "1 天"
+
+#: includes/class-options.php:1205
+msgid "1 Week"
+msgstr "1 周"
+
+#: includes/class-options.php:1206
+msgid "1 Month"
+msgstr "1 个月"
+
+#: includes/class-options.php:1207
+msgid "1 Year"
+msgstr "1 年"
+
+#: includes/class-options.php:1212
+msgid "The cache duration in seconds, between 1 day (86400) and 1 year (31536000)."
+msgstr "将缓存时长设置为 1 天（86400 秒）到 1 年（31536000 秒）。"
+
+#: includes/class-options.php:1220
+msgid "Sitemap Post Types"
+msgstr "站点地图文章类型"
+
+#: includes/class-options.php:1226
+msgid "Post types included in the Link Graph tab, separated by commas (default: post,page). Only registered public post types are accepted."
+msgstr "用逗号分隔要纳入“链接图”标签页的文章类型（默认：post,page）。仅接受已注册的公开文章类型。"
+
+#: includes/class-options.php:1233
+msgid "Cached Data"
+msgstr "缓存数据"
+
+#: includes/class-options.php:1237
+msgid "Here you can clear the cached data."
+msgstr "您可以在此清除缓存数据。"
+
+#: includes/class-options.php:1240
+msgid "Are you sure you want to clear the cache? This will remove all cached data and it will be rebuilt on the next visit."
+msgstr "确定要清除缓存吗？所有缓存数据都将被删除，并在下次访问时重新生成。"
+
+#: includes/class-options.php:1241
+msgid "Clear the cache"
+msgstr "清除缓存"
+
+#: includes/class-options.php:1252
+msgid "Are you sure you want to reset all settings to their default values? This cannot be undone."
+msgstr "确定要将所有设置重置为默认值吗？此操作无法撤销。"
+
+#: includes/class-options.php:1253
+msgid "Reset All Settings"
+msgstr "重置所有设置"
+
+#: includes/class-queue-widget.php:96
+msgid "External Links Status"
+msgstr "外部链接状态"
+
+#: includes/class-queue-widget.php:141
+msgid "Total items"
+msgstr "项目总数"
+
+#: includes/class-queue-widget.php:142 includes/class-queue-widget.php:235
+msgid "The queue is empty. Nothing to show yet."
+msgstr "队列为空，暂无内容可显示。"
+
+#: includes/class-queue-widget.php:145 includes/class-queue-widget.php:254
+msgid "OK (2xx/3xx)"
+msgstr "正常 (2xx/3xx)"
+
+#: includes/class-queue-widget.php:146
+msgid "Other"
+msgstr "其他"
+
+#: includes/class-queue-widget.php:147 includes/class-queue-widget.php:268
+msgid "items"
+msgstr "项"
+
+#: includes/class-queue-widget.php:148 includes/class-queue-widget.php:277
+msgid "View queue"
+msgstr "查看队列"
+
+#: includes/class-queue-widget.php:265
+msgid "Donut chart of queue item statuses"
+msgstr "队列项目状态环形图"

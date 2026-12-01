@@ -79,6 +79,10 @@ final class Options extends SingletonClass
                 'default'  => 8,
                 'min' => 3,
                 'max' => 15
+            ),
+            'sitemap_post_types' => array(
+                'default'           => 'post,page',
+                'validate_callback' => array($this, '_validate_sitemap_post_types')
             )
         );
 
@@ -87,9 +91,9 @@ final class Options extends SingletonClass
 
     /**
      * Factory method for creating or retrieving the Options instance.
-     * 
+     *
      * @since 1.0.0
-     * 
+     *
      * @param mixed ...$args The AsyncHttpAgent instance.
      * @return Options The created or existing Options instance.
      */
@@ -114,7 +118,7 @@ final class Options extends SingletonClass
 
     /**
      * Initializes the class.
-     * 
+     *
      * @since 1.0.0
      */
     private function _init()
@@ -126,6 +130,9 @@ final class Options extends SingletonClass
         // Register plugin settings and options.
         add_action('admin_init', array($this, '_register_settings'));
 
+        // Add the contextual help tabs (Overview / Recommended Setup) to plugin screens.
+        add_action('admin_head', array($this, '_add_help_tabs'));
+
         // Enqueue necessary scripts and styles for the admin pages.
         add_action('admin_enqueue_scripts', array($this, '_admin_enqueue_scripts'));
 
@@ -134,6 +141,9 @@ final class Options extends SingletonClass
 
         // Add delete action to the queue row
         add_filter('redirection-pro_queue_row', array($this, '_custom_queue_row'), 10, 2);
+
+        // Add a 'Settings' link next to Activate/Deactivate on the plugins list.
+        add_filter('plugin_action_links_' . plugin_basename(REDIRECTION_PRO_FILE), array($this, '_plugin_action_links'));
 
         // Create the 'Redirect' page automatically upon plugin activation.
         register_activation_hook(REDIRECTION_PRO_FILE, array($this, '_create_redirect_page'));
@@ -168,11 +178,12 @@ final class Options extends SingletonClass
         add_submenu_page(
             'redirection-pro-settings',
             esc_html__('Queue', 'redirection-pro'),
-            esc_html__('QUeue', 'redirection-pro'),
+            esc_html__('Queue', 'redirection-pro'),
             'manage_options',
             'redirection-pro-queue',
             array(&$this, '_render_queue_page')
         );
+
 
 
         // Determine the current page for redirection purposes.
@@ -216,6 +227,91 @@ final class Options extends SingletonClass
     }
 
 
+
+    /**
+     * Adds the WordPress contextual help bar (the "Help" tab in the top-right corner
+     * of the admin screen) to the Redirection PRO settings pages.
+     *
+     * Three tabs are registered on every Redirection PRO screen:
+     *   - "Overview"    : a short, user-focused summary of what the plugin does, how it
+     *                     works, its effects on SEO and user experience, and how it stays fast.
+     *   - "Recommended Setup": the recommended configuration for most sites.
+     *   - "What is Open Graph?": a plain-language explanation of the Open Graph protocol.
+     *
+     * @since 1.0.0
+     * @access private
+     */
+    public function _add_help_tabs()
+    {
+        // Only show the help tabs on Redirection PRO admin pages.
+        if (!self::_is_rp_screen()) {
+            return;
+        }
+
+        $screen = get_current_screen();
+
+        // ------------------------------------------------------------- Overview tab
+        $screen->add_help_tab(array(
+            'id'      => 'redirection-pro-overview',
+            'title'   => esc_html__('Overview', 'redirection-pro'),
+            'content' => sprintf(
+                '<h3>%1$s</h3>' .
+                '<p>%2$s</p>' .
+                '<h3>%3$s</h3>' .
+                '<p>%4$s</p>',
+                esc_html__('What does Redirection PRO do?', 'redirection-pro'),
+                esc_html__('Every time a visitor clicks an external link on your site, they leave your website entirely — often without realizing it, and sometimes to a page that no longer exists. Redirection PRO sits between your content and those outside links, giving you control over the moment a visitor leaves your site.', 'redirection-pro'),
+                esc_html__('Effect on SEO and user experience', 'redirection-pro'),
+                esc_html__('Replacing external links keeps visitors and crawlers on your domain, and link obfuscation prevents search engines from indexing the raw destinations. Keep in mind that search engines value genuine outgoing references, so if a site is important to cite, add it to the Trusted Domains list and leave its links untouched — this is why the option ships disabled by default. For visitors, the redirect page acts as a friendly signpost: it tells them they are leaving your site, shows the destination, and gives them a moment to cancel, while link previews surface the destination title, image, and description on hover so they can judge a link before clicking it.', 'redirection-pro')
+            ),
+        ));
+
+        // ------------------------------------------------- Recommended Setup tab
+        $screen->add_help_tab(array(
+            'id'      => 'redirection-pro-recommended-setup',
+            'title'   => esc_html__('Recommended Setup', 'redirection-pro'),
+            'content' => sprintf(
+                '<h3>%1$s</h3>' .
+                '<ol>' .
+                '<li>%2$s</li>' .
+                '<li>%3$s</li>' .
+                '<li>%4$s</li>' .
+                '<li>%5$s</li>' .
+                '</ol>',
+                esc_html__('Recommended Setup', 'redirection-pro'),
+                esc_html__('Enable Replace External Links and the countdown redirection page.', 'redirection-pro'),
+                esc_html__('Keep Server-Side Redirection off, so visitors always see the signpost.', 'redirection-pro'),
+                esc_html__('Add any domains you fully trust (such as your own network of sites) to Trusted Domains.', 'redirection-pro'),
+                esc_html__('Leave Open Graph and Link Preview enabled, so visitors get the richest possible hover experience.', 'redirection-pro')
+            ),
+        ));
+
+        // ------------------------------------------------- What is Open Graph? tab
+        $screen->add_help_tab(array(
+            'id'      => 'redirection-pro-open-graph',
+            'title'   => esc_html__('What is Open Graph?', 'redirection-pro'),
+            'content' => sprintf(
+                '<h3>%1$s</h3>' .
+                '<p>%2$s</p>',
+                esc_html__('What is Open Graph?', 'redirection-pro'),
+                esc_html__('Open Graph is a protocol created by Facebook that lets any web page describe itself with a few standard meta tags placed in its HTML head. When a page supports Open Graph, it declares a title, a description, and an image that social networks and other tools can read to render a rich card for the link instead of a bare URL.', 'redirection-pro')
+            ),
+        ));
+
+        // ------------------------------------------------------------- Sidebar
+        $screen->set_help_sidebar(
+            sprintf(
+                '<p><strong>%1$s</strong></p>' .
+                '<p><a href="%2$s" target="_blank">%3$s</a></p>' .
+                '<p><a href="%4$s" target="_blank">%5$s</a></p>',
+                esc_html__('For more information:', 'redirection-pro'),
+                esc_url('https://wordpress.org/plugins/redirection-pro/'),
+                esc_html__('Plugin page on WordPress.org', 'redirection-pro'),
+                esc_url('https://wordpress.org/support/plugin/redirection-pro/'),
+                esc_html__('Support forum', 'redirection-pro')
+            )
+        );
+    }
 
     /**
      * Registers plugin settings with WordPress, allowing for data validation during option updates.
@@ -263,7 +359,7 @@ final class Options extends SingletonClass
 
     /**
      * Check if the current screen matches the defined Redirection PRO pages.
-     * 
+     *
      * @since 1.0.0
      */
 
@@ -272,8 +368,10 @@ final class Options extends SingletonClass
         $screen = get_current_screen();
 
         $rpPages = array(
-            'settings_page_redirection-pro-settings',
-            'settings_page_redirection-pro-queue'
+            'settings_page_redirection-pro-settings', // add_options_page() screen (Settings menu).
+            'admin_page_redirection-pro-settings',    // add_submenu_page() variant, just in case.
+            'admin_page_redirection-pro-queue',
+            'admin_page_redirection-pro-link-graph'
         );
 
         return in_array($screen->id, $rpPages);
@@ -333,7 +431,7 @@ final class Options extends SingletonClass
             return;
         }
 
-        $title = esc_html__('Redirecting…' , 'redirection-pro');
+        $title = esc_html__('Redirectingâ€¦' , 'redirection-pro');
 
         // Attempt to find an existing page with the title 'Redirect'
         $generatedPage = get_posts([
@@ -487,6 +585,33 @@ final class Options extends SingletonClass
 
 
 
+    /**
+     * Validates the comma-separated list of post types used by the sitemap parser.
+     *
+     * Splits the raw textarea value on commas, trims and lowercases each slug,
+     * drops anything that is not a registered (public) post type and rebuilds
+     * a clean comma-separated string.
+     *
+     * @since 1.1.2
+     * @access private
+     *
+     * @param string $value The raw comma-separated post types input.
+     * @return string The sanitized comma-separated post types list.
+     */
+    public function _validate_sitemap_post_types($value)
+    {
+        $allowed = get_post_types(array('public' => true), 'names');
+
+        $slugs = array_filter(array_map(function ($slug) use ($allowed) {
+            $slug = strtolower(sanitize_key(trim($slug)));
+
+            return in_array($slug, $allowed, true) ? $slug : '';
+        }, explode(',', (string) $value)));
+
+        return implode(',', array_unique($slugs));
+    }
+
+
 
     /**
      * Private method used to check the validity of the settings page nonce.
@@ -565,7 +690,8 @@ final class Options extends SingletonClass
         // Define the tabs and their labels
         $tabs = array(
             "settings" => esc_html__('General Settings', 'redirection-pro'),
-            "queue"    => esc_html__('Queue', 'redirection-pro')
+            "queue"    => esc_html__('Queue', 'redirection-pro'),
+            "link-graph" => esc_html__('Link Graph', 'redirection-pro')
         );
 
         $items = '';
@@ -616,6 +742,38 @@ final class Options extends SingletonClass
 
 
 
+    /**
+     * Adds a 'Settings' link to the plugin's action links on the plugins list page.
+     *
+     * @since 1.0.0
+     * @access private
+     *
+     * @param array $links The existing plugin action links (e.g. Activate/Deactivate).
+     *
+     * @return array The updated action links with a 'Settings' link prepended.
+     */
+    public  function _plugin_action_links($links)
+    {
+        // Build the URL to the plugin's settings page.
+        $settingsUrl = menu_page_url('redirection-pro-settings', false);
+
+        // Prepend the 'Settings' link so it appears first (before Deactivate/Activate).
+        $links = array_merge(
+            array(
+                'settings' => sprintf(
+                    '<a href="%1$s">%2$s</a>',
+                    esc_url($settingsUrl),
+                    esc_html__('Settings', 'redirection-pro')
+                )
+            ),
+            $links
+        );
+
+        return $links;
+    }
+
+
+
 
     /**
      * Render the queue page for the plugin.
@@ -625,10 +783,14 @@ final class Options extends SingletonClass
      */
     public  function _render_queue_page()
     {
-        // Initialize variables and setup the page template
+        // Initialize variables and setup the page template.
+        // NOTE: The search box must live in its own <form>. It used to be nested
+        // inside the bulk-action POST form, which broke bulk delete: the browser
+        // closes the outer form at the search box's closing tag, leaving the
+        // bulk dropdown and checkboxes outside of any form.
         $search_query = '';
         $items_per_page =  10;
-        $template = '<div class="wrap"><h1>%1$s</h1>%2$s<form method="post">%3$s</form></div>';
+        $template = '<div class="wrap"><h1>%1$s</h1>%2$s<form method="post">%3$s%4$s</form></div>';
 
         // Create an instance of the AsyncHttpTable class to display the queue table
         $table = new AsyncHttpTable();
@@ -666,26 +828,34 @@ final class Options extends SingletonClass
         }
 
         $table->items_per_page = $items_per_page;
-        
+
         // Retrieve and set the items in the table
         $table->items = self::$_httpHandler->get_queue('', $search_query, $table->get_pagenum() - 1 ,  $items_per_page );
 
-        // Start output buffering for rendering the page
+        // Prepare and display the table
+        $table->prepare_items();
+
+        // Render the search box in its own (GET) form, separate from the POST form
+        ob_start();
+        $table->search_box(esc_html__('Search', 'redirection-pro'), 'queue_search');
+        $search_form = ob_get_clean();
+
+        // Render the POST form: nonce field + table (bulk dropdown and checkboxes)
         ob_start();
 
         // Generate a security nonce field
         wp_nonce_field(self::NONCE_ACTION, self::NONCE_NAME);
 
-        // Prepare and display the table
-        $table->prepare_items();
-        $table->search_box(esc_html__('Search', 'redirection-pro'), 'queue_search');
         $table->display();
 
-        // Get the HTML content from the output buffer
+        // Get the HTML content from the output buffer.
+        // NOTE: Do NOT pass this through wp_kses_post() — the sanitizer strips
+        // <select>/<option>/<input>, which destroys the bulk-actions dropdown and
+        // the row checkboxes. All output above is already escaped by WP_List_Table.
         $form = ob_get_clean();
 
         // Render the final page with appropriate headings and tabs
-        echo wp_kses_post( sprintf( $template , esc_html__('Redirection PRO', 'redirection-pro'), $this->_render_tabs('queue', false), $form) );
+        echo sprintf( $template , esc_html__('Redirection PRO', 'redirection-pro'), $this->_render_tabs('queue', false), $search_form, $form );
     }
 
 
@@ -761,11 +931,11 @@ final class Options extends SingletonClass
                             <input type="checkbox" name="<?php echo esc_attr(self::OPTION_NAME); ?>[enable_replace]" value="1" <?php checked($enable_replace, 1); ?> />
 
                             <label for="<?php echo esc_attr(self::OPTION_NAME); ?>[enable_replace]">
-                                <?php esc_html_e('Enable external link replacing', 'redirection-pro'); ?>
+                                <?php esc_html_e('Enable external link replacement', 'redirection-pro'); ?>
                             </label>
 
                             <p class="description">
-                                <?php esc_html_e('Enable this option to automatically replace external links on the page with internal links. Each internal link will include a parameter used for redirecting users to the corresponding external URL. Not recommended for optimal SEO practices.', 'redirection-pro'); ?>
+                                <?php esc_html_e('Enable this option to automatically replace external links on the page with internal links. Each internal link will include a parameter used for redirecting users to the corresponding external URL. Not recommended if SEO is a priority for your site.', 'redirection-pro'); ?>
                             </p>
 
                         </td>
@@ -791,7 +961,7 @@ final class Options extends SingletonClass
 
                             <p class="description">
 
-                                <?php esc_html_e('Please note that while this can prevent search engines from easily discovering external links on your website, it may have negative implications for SEO.', 'redirection-pro'); ?>
+                                <?php esc_html_e('This can prevent search engines from easily discovering external links on your website, but it may have negative implications for SEO.', 'redirection-pro'); ?>
 
                             </p>
 
@@ -810,7 +980,7 @@ final class Options extends SingletonClass
                             <textarea rows="5" class="large-text" name="<?php echo esc_attr(self::OPTION_NAME); ?>[trusted_domains]" id="redirection_pro_trusted_domains"><?php echo esc_html($trusted_domains) ?></textarea>
 
                             <p class="description">
-                                <?php esc_html_e("To add trusted domains, enter each domain on a new line, without including the scheme (e.g., http:// or https://), subdomain, or path. Only the root domain should be entered. (e.g. example.com)", 'redirection-pro'); ?>
+                                <?php esc_html_e('Enter each domain or IP address on a new line, without the scheme (e.g., http:// or https://), subdomain, or path — only the root domain (e.g., example.com). You can add comments by starting a line with #.', 'redirection-pro'); ?>
                             </p>
 
                         </td>
@@ -834,7 +1004,7 @@ final class Options extends SingletonClass
                         </th>
                         <td>
                             <input type="checkbox" name="<?php echo esc_attr(self::OPTION_NAME); ?>[ssr_redirection]" value="1" <?php checked($ssr_redirection, 1); ?> />
-                            <label for="<?php echo esc_attr(self::OPTION_NAME); ?>[ssr_redirection]">Redirect before page loads</label>
+                            <label for="<?php echo esc_attr(self::OPTION_NAME); ?>[ssr_redirection]"><?php esc_html_e('Redirect before the page loads', 'redirection-pro'); ?></label>
                             <p class="description">
                                 <?php esc_html_e('If enabled, the redirection will happen before the page finishes loading. If disabled, the countdown page will be displayed.', 'redirection-pro'); ?>
                             </p>
@@ -853,12 +1023,8 @@ final class Options extends SingletonClass
                                 <?php } ?>
                             </select>
                             <p class="description">
-                                <?php esc_html_e('Select a page to display the countdown timer before redirection (if server-side redirection is disabled).', 'redirection-pro'); ?>
-                                <strong>
-                                    <?php esc_html_e('Use the timer shortcode', 'redirection-pro'); ?>
-                                    &nbsp
-                                    <kbd>[redirection_pro_timer]</kbd>
-                                </strong>
+                                <?php esc_html_e('Select a page to display the countdown timer before redirection (if server-side redirection is disabled). The page must contain the timer shortcode:', 'redirection-pro'); ?>
+                                <kbd>[redirection_pro_timer]</kbd>
                             </p>
                         </td>
                     </tr>
@@ -882,7 +1048,7 @@ final class Options extends SingletonClass
                     <?php esc_html_e('Link Preview Settings', 'redirection-pro'); ?>
                 </h2>
                 <p>
-                    <?php esc_html_e('Customize the appearance and behavior of link previews using Tippy.js. Configure the theme, animation, and delay for the link previews. Additionally, control whether the link previews display Open Graph data such as title, description, and image, and choose whether the Open Graph data pops up when hovering over the links.', 'redirection-pro'); ?>
+                    <?php esc_html_e('Customize the appearance and behavior of link previews using Tippy.js. Configure the theme, animation, and delay for the previews, and control whether Open Graph data (title, description, and image) is displayed when hovering over links.', 'redirection-pro'); ?>
                 </p>
 
                 <table class="form-table">
@@ -898,7 +1064,7 @@ final class Options extends SingletonClass
                                 <?php esc_html_e('Retrieve Open Graph information', 'redirection-pro'); ?>
                             </label>
                             <p class="description">
-                                <?php esc_html_e('Enable this option to automatically fetch Open Graph title, image, and description for the link tag.', 'redirection-pro'); ?>
+                                <?php esc_html_e('Enable this option to automatically fetch the Open Graph title, image, and description of external links.', 'redirection-pro'); ?>
                             </p>
                         </td>
                     </tr>
@@ -948,10 +1114,10 @@ final class Options extends SingletonClass
                                     <?php esc_html_e('Shift Toward', 'redirection-pro'); ?>
                                 </option>
                                 <option <?php selected($preview_animation == 'scale'); ?> value="scale">
-                                    <?php esc_html_e('Scale'); ?>
+                                    <?php esc_html_e('Scale', 'redirection-pro'); ?>
                                 </option>
                                 <option <?php selected($preview_animation == 'perspective'); ?> value="perspective">
-                                    <?php esc_html_e('Perspective'); ?>
+                                    <?php esc_html_e('Perspective', 'redirection-pro'); ?>
                                 </option>
                             </select>
                         </td>
@@ -1022,7 +1188,7 @@ final class Options extends SingletonClass
                     <?php esc_html_e('Cache Control', 'redirection-pro'); ?>
                 </h2>
                 <p>
-                    <?php esc_html_e('Manage the cached data by the plugin, such as headers and open graph data.', 'redirection-pro'); ?>
+                    <?php esc_html_e('Manage the data cached by the plugin, such as response headers and Open Graph data.', 'redirection-pro'); ?>
                 </p>
 
                 <table class="form-table">
@@ -1043,11 +1209,24 @@ final class Options extends SingletonClass
                             </label>
 
                             <p class="description">
-                                <?php esc_html_e('The cache duration in seconds.', 'redirection-pro'); ?>
+                                <?php esc_html_e('The cache duration in seconds, between 1 day (86400) and 1 year (31536000).', 'redirection-pro'); ?>
                             </p>
                         </td>
                     </tr>
 
+
+                    <tr>
+                        <th scope="row">
+                            <?php esc_html_e('Sitemap Post Types', 'redirection-pro'); ?>
+                        </th>
+                        <td>
+                            <textarea rows="2" class="large-text" name="<?php echo esc_attr(self::OPTION_NAME); ?>[sitemap_post_types]" id="redirection_pro_sitemap_post_types"><?php echo esc_html($sitemap_post_types) ?></textarea>
+
+                            <p class="description">
+                                <?php esc_html_e('Post types included in the Link Graph tab, separated by commas (default: post,page). Only registered public post types are accepted.', 'redirection-pro'); ?>
+                            </p>
+                        </td>
+                    </tr>
 
                     <tr>
                         <th scope="row">
@@ -1058,8 +1237,8 @@ final class Options extends SingletonClass
                                 <?php esc_html_e('Here you can clear the cached data.', 'redirection-pro'); ?>
                             </p>
                             <p>
-                                <a class="button" role="button" referrerpolicy="same-origin" href="<?php echo esc_attr($clearCacheUrl); ?>">
-                                    <?php esc_html_e('Clear Cache', 'redirection-pro'); ?>
+                                <a class="button" role="button" referrerpolicy="same-origin" href="<?php echo esc_attr($clearCacheUrl); ?>" onclick="return confirm('<?php echo esc_js(__('Are you sure you want to clear the cache? This will remove all cached data and it will be rebuilt on the next visit.', 'redirection-pro')); ?>');">
+                                    <?php esc_html_e('Clear the cache', 'redirection-pro'); ?>
                                 </a>
                             </p>
                         </td>
@@ -1070,8 +1249,8 @@ final class Options extends SingletonClass
                 <div class="form-actions">
 
                     <p class="reset">
-                        <a class="button" role="button" referrerpolicy="same-origin" href="<?php echo esc_attr($resetSettingsUrl); ?>">
-                            <?php esc_html_e('Reset to Default', 'redirection-pro'); ?>
+                        <a class="button" role="button" referrerpolicy="same-origin" href="<?php echo esc_attr($resetSettingsUrl); ?>" onclick="return confirm('<?php echo esc_js(__('Are you sure you want to reset all settings to their default values? This cannot be undone.', 'redirection-pro')); ?>');">
+                            <?php esc_html_e('Reset All Settings', 'redirection-pro'); ?>
                         </a>
                     </p>
 

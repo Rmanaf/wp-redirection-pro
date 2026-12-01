@@ -1,0 +1,470 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Redirection PRO 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/redirection-pro/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fa_IR\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: redirection-pro\n"
+
+#: includes/class-async-http-agent.php:153
+msgid "Every 90 seconds"
+msgstr "هر ۹۰ ثانیه"
+
+#: includes/class-async-http-table.php:48
+msgid "From"
+msgstr "از"
+
+#: includes/class-async-http-table.php:49
+msgid "To"
+msgstr "به"
+
+#: includes/class-async-http-table.php:50
+msgid "Start"
+msgstr "شروع"
+
+#: includes/class-async-http-table.php:51
+msgid "Status"
+msgstr "وضعیت"
+
+#: includes/class-async-http-table.php:164 includes/class-options.php:738
+msgid "Delete"
+msgstr "حذف"
+
+#: includes/class-async-http-table.php:202
+msgid "View Page"
+msgstr "مشاهده صفحه"
+
+#: includes/class-async-http-table.php:207
+msgid "View Target"
+msgstr "مشاهده مقصد"
+
+#: includes/class-async-http-table.php:278
+msgid "Pending..."
+msgstr "در انتظار..."
+
+#: includes/class-core.php:523
+msgid "Oops! Something went wrong!"
+msgstr "اوه! مشکلی پیش آمد!"
+
+#: includes/class-core.php:528
+msgid "You will be redirected to %1$s in %2$s seconds."
+msgstr "پس از %2$s ثانیه به %1$s هدایت خواهید شد."
+
+#: includes/class-link-graph.php:88 includes/class-link-graph.php:114
+msgid "You are not allowed to do that."
+msgstr "شما اجازه انجام این کار را ندارید."
+
+#: includes/class-link-graph.php:206
+msgid "Redirection PRO — Link Graph"
+msgstr "Redirection PRO — نمودار پیوند"
+
+#: includes/class-link-graph.php:207 includes/class-link-graph.php:647 includes/class-options.php:694
+msgid "Link Graph"
+msgstr "نمودار پیوند"
+
+#: includes/class-link-graph.php:252
+msgid "Loading link graph…"
+msgstr "در حال بارگذاری نمودار پیوند…"
+
+#: includes/class-link-graph.php:253
+msgid "The link graph is empty. Publish some pages first."
+msgstr "نمودار پیوند خالی است. ابتدا چند صفحه منتشر کنید."
+
+#: includes/class-link-graph.php:254 includes/class-queue-widget.php:143 includes/class-queue-widget.php:248
+msgid "Pending"
+msgstr "در انتظار"
+
+#: includes/class-link-graph.php:255 includes/class-queue-widget.php:144 includes/class-queue-widget.php:251
+msgid "Error"
+msgstr "خطا"
+
+#: includes/class-link-graph.php:256
+msgid "OK"
+msgstr "موفق"
+
+#: includes/class-link-graph.php:257
+msgid "outgoing links"
+msgstr "پیوندهای خروجی"
+
+#: includes/class-link-graph.php:642 includes/class-options.php:169 includes/class-options.php:170 includes/class-options.php:858 includes/class-options.php:907
+msgid "Redirection PRO"
+msgstr "Redirection PRO"
+
+#: includes/class-link-graph.php:645 includes/class-options.php:692
+msgid "General Settings"
+msgstr "تنظیمات عمومی"
+
+#: includes/class-link-graph.php:646 includes/class-options.php:180 includes/class-options.php:181 includes/class-options.php:693
+msgid "Queue"
+msgstr "صف"
+
+#: includes/class-link-graph.php:652
+msgid "Link graph dendrogram. Drag to pan, scroll to zoom."
+msgstr "نمای درختی نمودار پیوند. برای جابه‌جایی بکشید و برای بزرگ‌نمایی پیمایش کنید."
+
+#: includes/class-link-graph.php:658
+msgid "Graph view"
+msgstr "نمای نمودار"
+
+#: includes/class-link-graph.php:660
+msgid "Outbound"
+msgstr "خروجی"
+
+#: includes/class-link-graph.php:662
+msgid "Inbound"
+msgstr "ورودی"
+
+#: includes/class-link-graph.php:665
+msgid "Drag to pan · Scroll to zoom"
+msgstr "برای جابه‌جایی بکشید · برای بزرگ‌نمایی پیمایش کنید"
+
+#: includes/class-link-graph.php:669
+msgid "Toggle queue status panel"
+msgstr "تغییر وضعیت پنل صف"
+
+#: includes/class-link-graph.php:676
+msgid "Enter full screen"
+msgstr "ورود به حالت تمام‌صفحه"
+
+#: includes/class-options.php:256
+msgid "Overview"
+msgstr "نمای کلی"
+
+#: includes/class-options.php:262
+msgid "What does Redirection PRO do?"
+msgstr "Redirection PRO چه کاری انجام می‌دهد؟"
+
+#: includes/class-options.php:263
+msgid "Every time a visitor clicks an external link on your site, they leave your website entirely — often without realizing it, and sometimes to a page that no longer exists. Redirection PRO sits between your content and those outside links, giving you control over the moment a visitor leaves your site."
+msgstr "هر بار که بازدیدکننده‌ای روی پیوندی خارجی در سایت شما کلیک می‌کند، کاملاً از وب‌سایت شما خارج می‌شود — اغلب بی‌آنکه متوجه شود و گاهی به صفحه‌ای که دیگر وجود ندارد. Redirection PRO میان محتوای شما و پیوندهای خارجی قرار می‌گیرد و به شما امکان می‌دهد لحظه خروج بازدیدکننده را مدیریت کنید."
+
+#: includes/class-options.php:264
+msgid "Effect on SEO and user experience"
+msgstr "تأثیر بر سئو و تجربه کاربری"
+
+#: includes/class-options.php:265
+msgid "Replacing external links keeps visitors and crawlers on your domain, and link obfuscation prevents search engines from indexing the raw destinations. Keep in mind that search engines value genuine outgoing references, so if a site is important to cite, add it to the Trusted Domains list and leave its links untouched — this is why the option ships disabled by default. For visitors, the redirect page acts as a friendly signpost: it tells them they are leaving your site, shows the destination, and gives them a moment to cancel, while link previews surface the destination title, image, and description on hover so they can judge a link before clicking it."
+msgstr "جایگزینی پیوندهای خارجی، بازدیدکنندگان و خزنده‌ها را در دامنه شما نگه می‌دارد و مبهم‌سازی پیوندها مانع از نمایه‌سازی مقصدهای خام توسط موتورهای جستجو می‌شود. به یاد داشته باشید که موتورهای جستجو به ارجاع‌های خروجی معتبر اهمیت می‌دهند؛ بنابراین اگر ارجاع به سایتی مهم است، آن را به فهرست دامنه‌های مورد اعتماد اضافه کنید و پیوندهایش را بدون تغییر بگذارید — به همین دلیل این گزینه به‌طور پیش‌فرض غیرفعال است. برای بازدیدکنندگان، صفحه هدایت مانند راهنمایی دوستانه عمل می‌کند: خروج از سایت را اطلاع می‌دهد، مقصد را نشان می‌دهد و فرصتی برای لغو می‌دهد؛ پیش‌نمایش پیوند نیز عنوان، تصویر و توضیح مقصد را هنگام بردن نشانگر روی پیوند نمایش می‌دهد."
+
+#: includes/class-options.php:272 includes/class-options.php:281
+msgid "Recommended Setup"
+msgstr "راه‌اندازی پیشنهادی"
+
+#: includes/class-options.php:282
+msgid "Enable Replace External Links and the countdown redirection page."
+msgstr "جایگزینی پیوندهای خارجی و صفحه هدایت شمارش‌معکوس را فعال کنید."
+
+#: includes/class-options.php:283
+msgid "Keep Server-Side Redirection off, so visitors always see the signpost."
+msgstr "هدایت سمت سرور را خاموش نگه دارید تا بازدیدکنندگان همیشه صفحه راهنما را ببینند."
+
+#: includes/class-options.php:284
+msgid "Add any domains you fully trust (such as your own network of sites) to Trusted Domains."
+msgstr "دامنه‌هایی را که کاملاً به آن‌ها اعتماد دارید (مانند شبکه سایت‌های خودتان) به دامنه‌های مورد اعتماد اضافه کنید."
+
+#: includes/class-options.php:285
+msgid "Leave Open Graph and Link Preview enabled, so visitors get the richest possible hover experience."
+msgstr "Open Graph و پیش‌نمایش پیوند را فعال نگه دارید تا بازدیدکنندگان هنگام بردن نشانگر، بهترین اطلاعات را ببینند."
+
+#: includes/class-options.php:292 includes/class-options.php:296
+msgid "What is Open Graph?"
+msgstr "Open Graph چیست؟"
+
+#: includes/class-options.php:297
+msgid "Open Graph is a protocol created by Facebook that lets any web page describe itself with a few standard meta tags placed in its HTML head. When a page supports Open Graph, it declares a title, a description, and an image that social networks and other tools can read to render a rich card for the link instead of a bare URL."
+msgstr "Open Graph پروتکلی است که Facebook ایجاد کرده و به هر صفحه وب امکان می‌دهد با چند برچسب استاندارد در بخش head HTML خود را توصیف کند. صفحه‌ای که از Open Graph پشتیبانی می‌کند، عنوان، توضیح و تصویر خود را اعلام می‌کند تا شبکه‌های اجتماعی و ابزارهای دیگر بتوانند به‌جای یک نشانی ساده، کارت غنی پیوند را نمایش دهند."
+
+#: includes/class-options.php:307
+msgid "For more information:"
+msgstr "برای اطلاعات بیشتر:"
+
+#: includes/class-options.php:309
+msgid "Plugin page on WordPress.org"
+msgstr "صفحه افزونه در WordPress.org"
+
+#: includes/class-options.php:311
+msgid "Support forum"
+msgstr "تالار پشتیبانی"
+
+#: includes/class-options.php:406 includes/class-options.php:1016
+msgid "Redirection Page"
+msgstr "صفحه هدایت"
+
+#: includes/class-options.php:434
+msgid "Redirectingâ€¦"
+msgstr "در حال هدایت…"
+
+#: includes/class-options.php:577
+msgid "Your input for trusted domains is not valid. Please enter domains or IPs in each line, and you can add comments by starting a line with #."
+msgstr "ورودی دامنه‌های مورد اعتماد معتبر نیست. در هر خط یک دامنه یا IP وارد کنید؛ برای افزودن توضیح، خط را با # شروع کنید."
+
+#: includes/class-options.php:766
+msgid "Settings"
+msgstr "تنظیمات"
+
+#: includes/class-options.php:840
+msgid "Search"
+msgstr "جستجو"
+
+#: includes/class-options.php:925
+msgid "Replace External Links"
+msgstr "جایگزینی پیوندهای خارجی"
+
+#: includes/class-options.php:934
+msgid "Enable external link replacement"
+msgstr "فعال‌کردن جایگزینی پیوندهای خارجی"
+
+#: includes/class-options.php:938
+msgid "Enable this option to automatically replace external links on the page with internal links. Each internal link will include a parameter used for redirecting users to the corresponding external URL. Not recommended if SEO is a priority for your site."
+msgstr "این گزینه را فعال کنید تا پیوندهای خارجی صفحه به‌طور خودکار با پیوندهای داخلی جایگزین شوند. هر پیوند داخلی شامل پارامتری برای هدایت کاربر به نشانی خارجی مربوطه است. اگر سئو برای سایت شما اولویت دارد، این گزینه توصیه نمی‌شود."
+
+#: includes/class-options.php:948
+msgid "Distort External Links"
+msgstr "مبهم‌سازی پیوندهای خارجی"
+
+#: includes/class-options.php:958
+msgid "Apply link obfuscation to external links."
+msgstr "مبهم‌سازی پیوندها را برای پیوندهای خارجی اعمال کنید."
+
+#: includes/class-options.php:964
+msgid "This can prevent search engines from easily discovering external links on your website, but it may have negative implications for SEO."
+msgstr "این کار می‌تواند کشف آسان پیوندهای خارجی سایت شما توسط موتورهای جستجو را دشوار کند، اما ممکن است پیامدهای منفی برای سئو داشته باشد."
+
+#: includes/class-options.php:974
+msgid "Trusted Domains"
+msgstr "دامنه‌های مورد اعتماد"
+
+#: includes/class-options.php:983
+msgid "Enter each domain or IP address on a new line, without the scheme (e.g., http:// or https://), subdomain, or path — only the root domain (e.g., example.com). You can add comments by starting a line with #."
+msgstr "هر دامنه یا نشانی IP را در خطی جداگانه و بدون طرح (مانند http:// یا https://)، زیردامنه یا مسیر وارد کنید — فقط دامنه اصلی (مانند example.com). برای افزودن توضیح، خط را با # شروع کنید."
+
+#: includes/class-options.php:994
+msgid "Redirection Settings"
+msgstr "تنظیمات هدایت"
+
+#: includes/class-options.php:997
+msgid "Configure the redirection behavior for external links. Choose the redirection page containing a countdown timer, set the initial timer value, and optionally enable direct redirection without displaying the countdown page to visitors."
+msgstr "رفتار هدایت پیوندهای خارجی را پیکربندی کنید. صفحه هدایت دارای شمارش‌معکوس را انتخاب کنید، مقدار آغازین زمان‌سنج را تنظیم کنید و در صورت تمایل هدایت مستقیم را بدون نمایش صفحه شمارش‌معکوس فعال کنید."
+
+#: includes/class-options.php:1003
+msgid "Server-Side Redirection"
+msgstr "هدایت سمت سرور"
+
+#: includes/class-options.php:1007
+msgid "Redirect before the page loads"
+msgstr "هدایت پیش از بارگذاری صفحه"
+
+#: includes/class-options.php:1009
+msgid "If enabled, the redirection will happen before the page finishes loading. If disabled, the countdown page will be displayed."
+msgstr "اگر فعال باشد، هدایت پیش از پایان بارگذاری صفحه انجام می‌شود. اگر غیرفعال باشد، صفحه شمارش‌معکوس نمایش داده خواهد شد."
+
+#: includes/class-options.php:1020
+msgid "Select a page"
+msgstr "انتخاب یک صفحه"
+
+#: includes/class-options.php:1026
+msgid "Select a page to display the countdown timer before redirection (if server-side redirection is disabled). The page must contain the timer shortcode:"
+msgstr "صفحه‌ای را برای نمایش زمان‌سنج پیش از هدایت انتخاب کنید (اگر هدایت سمت سرور غیرفعال باشد). صفحه باید شامل کدکوتاه زمان‌سنج باشد:"
+
+#: includes/class-options.php:1034
+msgid "Countdown Timer (seconds)"
+msgstr "زمان‌سنج شمارش‌معکوس (ثانیه)"
+
+#: includes/class-options.php:1039
+msgid "Set the duration of the countdown timer between 3 and 15 seconds."
+msgstr "مدت شمارش‌معکوس را بین ۳ تا ۱۵ ثانیه تنظیم کنید."
+
+#: includes/class-options.php:1048
+msgid "Link Preview Settings"
+msgstr "تنظیمات پیش‌نمایش پیوند"
+
+#: includes/class-options.php:1051
+msgid "Customize the appearance and behavior of link previews using Tippy.js. Configure the theme, animation, and delay for the previews, and control whether Open Graph data (title, description, and image) is displayed when hovering over links."
+msgstr "ظاهر و رفتار پیش‌نمایش پیوندها را با Tippy.js سفارشی کنید. پوسته، انیمیشن و تأخیر را تنظیم کنید و تعیین کنید هنگام بردن نشانگر روی پیوند، اطلاعات Open Graph (عنوان، توضیح و تصویر) نمایش داده شود یا نه."
+
+#: includes/class-options.php:1058
+msgid "Open Graph"
+msgstr "Open Graph"
+
+#: includes/class-options.php:1064
+msgid "Retrieve Open Graph information"
+msgstr "دریافت اطلاعات Open Graph"
+
+#: includes/class-options.php:1067
+msgid "Enable this option to automatically fetch the Open Graph title, image, and description of external links."
+msgstr "این گزینه را فعال کنید تا عنوان، تصویر و توضیح Open Graph پیوندهای خارجی به‌طور خودکار دریافت شود."
+
+#: includes/class-options.php:1074
+msgid "Enable Link Preview"
+msgstr "فعال‌کردن پیش‌نمایش پیوند"
+
+#: includes/class-options.php:1080
+msgid "Enables link preview on mouse hover."
+msgstr "فعال‌کردن پیش‌نمایش پیوند هنگام بردن نشانگر ماوس."
+
+#: includes/class-options.php:1087
+msgid "Theme"
+msgstr "پوسته"
+
+#: includes/class-options.php:1103
+msgid "Animation"
+msgstr "انیمیشن"
+
+#: includes/class-options.php:1108
+msgid "Fade"
+msgstr "محو شدن"
+
+#: includes/class-options.php:1111
+msgid "Shift Away"
+msgstr "حرکت به بیرون"
+
+#: includes/class-options.php:1114
+msgid "Shift Toward"
+msgstr "حرکت به داخل"
+
+#: includes/class-options.php:1117
+msgid "Scale"
+msgstr "مقیاس"
+
+#: includes/class-options.php:1120
+msgid "Perspective"
+msgstr "پرسپکتیو"
+
+#: includes/class-options.php:1128
+msgid "Delay"
+msgstr "تأخیر"
+
+#: includes/class-options.php:1133
+msgid "The delay for displaying the link preview, in milliseconds."
+msgstr "تأخیر نمایش پیش‌نمایش پیوند، برحسب میلی‌ثانیه."
+
+#: includes/class-options.php:1143
+msgid "Asset Control"
+msgstr "مدیریت دارایی‌ها"
+
+#: includes/class-options.php:1146
+msgid "Manage the assets used by the plugin, such as Tippy.js and Popper.js, to avoid conflicts with other plugins. Enable or disable Tippy.js and Popper.js based on your requirements."
+msgstr "دارایی‌های استفاده‌شده توسط افزونه، مانند Tippy.js و Popper.js را مدیریت کنید تا از تداخل با افزونه‌های دیگر جلوگیری شود. آن‌ها را بر اساس نیاز خود فعال یا غیرفعال کنید."
+
+#: includes/class-options.php:1153
+msgid "Tippy.js"
+msgstr "Tippy.js"
+
+#: includes/class-options.php:1158
+msgid "Enqueue Tippy.js"
+msgstr "بارگذاری Tippy.js"
+
+#: includes/class-options.php:1161
+msgid "Disable this option if Tippy.js is already present in your theme or other plugins."
+msgstr "اگر Tippy.js از قبل در پوسته یا افزونه دیگری وجود دارد، این گزینه را غیرفعال کنید."
+
+#: includes/class-options.php:1169
+msgid "Popper.js"
+msgstr "Popper.js"
+
+#: includes/class-options.php:1175
+msgid "Enqueue Popper.js"
+msgstr "بارگذاری Popper.js"
+
+#: includes/class-options.php:1178
+msgid "Disable this option if Popper.js is already present in your theme or other plugins."
+msgstr "اگر Popper.js از قبل در پوسته یا افزونه دیگری وجود دارد، این گزینه را غیرفعال کنید."
+
+#: includes/class-options.php:1188
+msgid "Cache Control"
+msgstr "مدیریت حافظه نهان"
+
+#: includes/class-options.php:1191
+msgid "Manage the data cached by the plugin, such as response headers and Open Graph data."
+msgstr "داده‌های ذخیره‌شده در حافظه نهان افزونه، مانند سرآیندهای پاسخ و اطلاعات Open Graph را مدیریت کنید."
+
+#: includes/class-options.php:1198
+msgid "Cache Duration"
+msgstr "مدت حافظه نهان"
+
+#: includes/class-options.php:1204
+msgid "1 Day"
+msgstr "۱ روز"
+
+#: includes/class-options.php:1205
+msgid "1 Week"
+msgstr "۱ هفته"
+
+#: includes/class-options.php:1206
+msgid "1 Month"
+msgstr "۱ ماه"
+
+#: includes/class-options.php:1207
+msgid "1 Year"
+msgstr "۱ سال"
+
+#: includes/class-options.php:1212
+msgid "The cache duration in seconds, between 1 day (86400) and 1 year (31536000)."
+msgstr "مدت ذخیره‌سازی در حافظه نهان را بین ۱ روز (86400) و ۱ سال (31536000) تنظیم کنید."
+
+#: includes/class-options.php:1220
+msgid "Sitemap Post Types"
+msgstr "انواع نوشته نقشه سایت"
+
+#: includes/class-options.php:1226
+msgid "Post types included in the Link Graph tab, separated by commas (default: post,page). Only registered public post types are accepted."
+msgstr "انواع نوشته‌ای را که در زبانه نمودار پیوند گنجانده می‌شوند، با کاما جدا کنید (پیش‌فرض: post,page). فقط انواع نوشته عمومیِ ثبت‌شده پذیرفته می‌شوند."
+
+#: includes/class-options.php:1233
+msgid "Cached Data"
+msgstr "داده‌های ذخیره‌شده"
+
+#: includes/class-options.php:1237
+msgid "Here you can clear the cached data."
+msgstr "در اینجا می‌توانید داده‌های ذخیره‌شده را پاک کنید."
+
+#: includes/class-options.php:1240
+msgid "Are you sure you want to clear the cache? This will remove all cached data and it will be rebuilt on the next visit."
+msgstr "آیا مطمئن هستید که می‌خواهید حافظه نهان را پاک کنید؟ همه داده‌های ذخیره‌شده حذف می‌شوند و در بازدید بعدی دوباره ساخته خواهند شد."
+
+#: includes/class-options.php:1241
+msgid "Clear the cache"
+msgstr "پاک‌کردن حافظه نهان"
+
+#: includes/class-options.php:1252
+msgid "Are you sure you want to reset all settings to their default values? This cannot be undone."
+msgstr "آیا مطمئن هستید که می‌خواهید همه تنظیمات را به مقادیر پیش‌فرض بازنشانی کنید؟ این کار قابل بازگشت نیست."
+
+#: includes/class-options.php:1253
+msgid "Reset All Settings"
+msgstr "بازنشانی همه تنظیمات"
+
+#: includes/class-queue-widget.php:96
+msgid "External Links Status"
+msgstr "وضعیت پیوندهای خارجی"
+
+#: includes/class-queue-widget.php:141
+msgid "Total items"
+msgstr "مجموع موارد"
+
+#: includes/class-queue-widget.php:142 includes/class-queue-widget.php:235
+msgid "The queue is empty. Nothing to show yet."
+msgstr "صف خالی است. هنوز چیزی برای نمایش وجود ندارد."
+
+#: includes/class-queue-widget.php:145 includes/class-queue-widget.php:254
+msgid "OK (2xx/3xx)"
+msgstr "OK (2xx/3xx)"
+
+#: includes/class-queue-widget.php:146
+msgid "Other"
+msgstr "سایر"
+
+#: includes/class-queue-widget.php:147 includes/class-queue-widget.php:268
+msgid "items"
+msgstr "موارد"
+
+#: includes/class-queue-widget.php:148 includes/class-queue-widget.php:277
+msgid "View queue"
+msgstr "مشاهده صف"
+
+#: includes/class-queue-widget.php:265
+msgid "Donut chart of queue item statuses"
+msgstr "نمودار دوناتی وضعیت موارد صف"

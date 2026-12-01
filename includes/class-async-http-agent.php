@@ -122,6 +122,9 @@ final class AsyncHttpAgent extends SingletonClass
                 $queue_info['status'] = 'error';
                 set_transient($queue_id, $queue_info);
 
+                // Fan the error out to every graph edge pointing at this URL.
+                LinkGraphEdges::update_status_for_target($url, 'error');
+
                 // Skip processing this item and continue with the next.
                 continue;
             }
@@ -159,8 +162,8 @@ final class AsyncHttpAgent extends SingletonClass
     /**
      * The `_start_job` method schedules a recurring event if it is not already scheduled.
      *
-     * This method ensures that the 'redirection-pro_http-response' event is scheduled to run 
-     * periodically, specifically every 90 seconds. This event is associated with the `_get_queued_urls` 
+     * This method ensures that the 'redirection-pro_http-response' event is scheduled to run
+     * periodically, specifically every 90 seconds. This event is associated with the `_get_queued_urls`
      * method, which retrieves and processes URLs from a queue.
      *
      * @since 1.0.0
@@ -180,8 +183,8 @@ final class AsyncHttpAgent extends SingletonClass
 
     /**
      * The `_stop_job` method cancels a scheduled recurring event.
-     * 
-     * This method is designed to stop the scheduled event associated with processing URLs from 
+     *
+     * This method is designed to stop the scheduled event associated with processing URLs from
      * a queue. When called, it ensures that the event will no longer run at its scheduled intervals.
      *
      * @since 1.0.0
@@ -195,13 +198,13 @@ final class AsyncHttpAgent extends SingletonClass
 
 
 
-    
+
 
 
     /**
      * The `_response_handler` method processes HTTP responses for URLs.
      *
-     * This method is used to handle HTTP responses for URLs fetched during the processing of 
+     * This method is used to handle HTTP responses for URLs fetched during the processing of
      * a queue. It triggers specific actions based on the response status and content.
      *
      * @param mixed $response     The original HTTP response.
@@ -224,9 +227,16 @@ final class AsyncHttpAgent extends SingletonClass
 
         // Check the validity of the HTTP response.
         if (!$response || is_wp_error($response) || empty($status = wp_remote_retrieve_response_code($response)) || empty($body = wp_remote_retrieve_body($response))) {
+            // Fan the failure out to every graph edge pointing at this URL.
+            LinkGraphEdges::update_status_for_target($url, 'error');
+
             // Trigger the 'redirection-pro_http-error' action.
             do_action('redirection-pro_http-error', $queue_info, $url);
         } else {
+            // Fan the resolved status out to every graph edge pointing at
+            // this URL (the status is per-destination, not per-source page).
+            LinkGraphEdges::update_status_for_target($url, $status);
+
             // Trigger the 'redirection-pro_http-response' action, providing information about the processed URL, its status, and the response body.
             do_action('redirection-pro_http-response', $queue_info, $url, $status, $body);
         }
@@ -322,7 +332,7 @@ final class AsyncHttpAgent extends SingletonClass
         // Retrieve the queue from the database and transform the options into an array of queue items with specific fields.
         $transients = $wpdb->get_results($query, ARRAY_A);
 
-        $result = array_map(function (&$item) {
+        $result = array_map(function ($item) {
 
             $value = maybe_unserialize($item['option_value']);
 
@@ -428,6 +438,25 @@ final class AsyncHttpAgent extends SingletonClass
 
 
     /**
+     * The `reset_queue` method empties the processing queue (all queue
+     * transients), e.g. after the permalink structure changed and the
+     * `from` URL recorded for every queued item is now stale.
+     *
+     * The queue is rebuilt automatically as pages are rendered again
+     * under the new permalink structure.
+     *
+     * @since 1.1.0
+     *
+     * @return int The number of queue items that were removed.
+     */
+    public function reset_queue()
+    {
+        return $this->clear_caches(self::PREFIX_QUEUE);
+    }
+
+
+
+    /**
      * The `_uninstall` method is a private method used for cleaning up data when the plugin is uninstalled.
      *
      * This method ensures that cached data created by the plugin is removed when the plugin is uninstalled, 
@@ -439,5 +468,9 @@ final class AsyncHttpAgent extends SingletonClass
      */
     public static function _uninstall(){
         self::$_instance->clear_caches();
+
+        // Drop the graph edge map â€” it is a regular option (not a
+        // transient), so clear_caches() above cannot remove it.
+        LinkGraphEdges::flush();
     }
 }

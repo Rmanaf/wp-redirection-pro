@@ -1,0 +1,470 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Redirection PRO 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/redirection-pro/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl_NL\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: redirection-pro\n"
+
+#: includes/class-async-http-agent.php:153
+msgid "Every 90 seconds"
+msgstr "Elke 90 seconden"
+
+#: includes/class-async-http-table.php:48
+msgid "From"
+msgstr "Van"
+
+#: includes/class-async-http-table.php:49
+msgid "To"
+msgstr "Naar"
+
+#: includes/class-async-http-table.php:50
+msgid "Start"
+msgstr "Starttijd"
+
+#: includes/class-async-http-table.php:51
+msgid "Status"
+msgstr "Status"
+
+#: includes/class-async-http-table.php:164 includes/class-options.php:738
+msgid "Delete"
+msgstr "Verwijderen"
+
+#: includes/class-async-http-table.php:202
+msgid "View Page"
+msgstr "Pagina bekijken"
+
+#: includes/class-async-http-table.php:207
+msgid "View Target"
+msgstr "Doel bekijken"
+
+#: includes/class-async-http-table.php:278
+msgid "Pending..."
+msgstr "In behandeling..."
+
+#: includes/class-core.php:523
+msgid "Oops! Something went wrong!"
+msgstr "Oeps! Er is iets misgegaan!"
+
+#: includes/class-core.php:528
+msgid "You will be redirected to %1$s in %2$s seconds."
+msgstr "Je wordt over %2$s seconden doorgestuurd naar %1$s."
+
+#: includes/class-link-graph.php:88 includes/class-link-graph.php:114
+msgid "You are not allowed to do that."
+msgstr "Je mag deze actie niet uitvoeren."
+
+#: includes/class-link-graph.php:206
+msgid "Redirection PRO — Link Graph"
+msgstr "Redirection PRO — Linkgrafiek"
+
+#: includes/class-link-graph.php:207 includes/class-link-graph.php:647 includes/class-options.php:694
+msgid "Link Graph"
+msgstr "Linkgrafiek"
+
+#: includes/class-link-graph.php:252
+msgid "Loading link graph…"
+msgstr "Linkgrafiek laden…"
+
+#: includes/class-link-graph.php:253
+msgid "The link graph is empty. Publish some pages first."
+msgstr "De linkgrafiek is leeg. Publiceer eerst enkele pagina's."
+
+#: includes/class-link-graph.php:254 includes/class-queue-widget.php:143 includes/class-queue-widget.php:248
+msgid "Pending"
+msgstr "In behandeling"
+
+#: includes/class-link-graph.php:255 includes/class-queue-widget.php:144 includes/class-queue-widget.php:251
+msgid "Error"
+msgstr "Fout"
+
+#: includes/class-link-graph.php:256
+msgid "OK"
+msgstr "OK"
+
+#: includes/class-link-graph.php:257
+msgid "outgoing links"
+msgstr "uitgaande links"
+
+#: includes/class-link-graph.php:642 includes/class-options.php:169 includes/class-options.php:170 includes/class-options.php:858 includes/class-options.php:907
+msgid "Redirection PRO"
+msgstr "Redirection PRO"
+
+#: includes/class-link-graph.php:645 includes/class-options.php:692
+msgid "General Settings"
+msgstr "Algemene instellingen"
+
+#: includes/class-link-graph.php:646 includes/class-options.php:180 includes/class-options.php:181 includes/class-options.php:693
+msgid "Queue"
+msgstr "Wachtrij"
+
+#: includes/class-link-graph.php:652
+msgid "Link graph dendrogram. Drag to pan, scroll to zoom."
+msgstr "Boomstructuur van de linkgrafiek. Sleep om te verschuiven en scroll om te zoomen."
+
+#: includes/class-link-graph.php:658
+msgid "Graph view"
+msgstr "Grafiekweergave"
+
+#: includes/class-link-graph.php:660
+msgid "Outbound"
+msgstr "Uitgaand"
+
+#: includes/class-link-graph.php:662
+msgid "Inbound"
+msgstr "Inkomend"
+
+#: includes/class-link-graph.php:665
+msgid "Drag to pan · Scroll to zoom"
+msgstr "Sleep om te verschuiven · scroll om te zoomen"
+
+#: includes/class-link-graph.php:669
+msgid "Toggle queue status panel"
+msgstr "Statusvenster van wachtrij in- of uitschakelen"
+
+#: includes/class-link-graph.php:676
+msgid "Enter full screen"
+msgstr "Volledig scherm"
+
+#: includes/class-options.php:256
+msgid "Overview"
+msgstr "Overzicht"
+
+#: includes/class-options.php:262
+msgid "What does Redirection PRO do?"
+msgstr "Wat doet Redirection PRO?"
+
+#: includes/class-options.php:263
+msgid "Every time a visitor clicks an external link on your site, they leave your website entirely — often without realizing it, and sometimes to a page that no longer exists. Redirection PRO sits between your content and those outside links, giving you control over the moment a visitor leaves your site."
+msgstr "Wanneer een bezoeker op een externe link op je site klikt, verlaat die je website — vaak zonder het te merken en soms naar een pagina die niet meer bestaat. Redirection PRO staat tussen je inhoud en externe links, zodat je het moment waarop een bezoeker vertrekt kunt beheren."
+
+#: includes/class-options.php:264
+msgid "Effect on SEO and user experience"
+msgstr "Effect op SEO en gebruikerservaring"
+
+#: includes/class-options.php:265
+msgid "Replacing external links keeps visitors and crawlers on your domain, and link obfuscation prevents search engines from indexing the raw destinations. Keep in mind that search engines value genuine outgoing references, so if a site is important to cite, add it to the Trusted Domains list and leave its links untouched — this is why the option ships disabled by default. For visitors, the redirect page acts as a friendly signpost: it tells them they are leaving your site, shows the destination, and gives them a moment to cancel, while link previews surface the destination title, image, and description on hover so they can judge a link before clicking it."
+msgstr "Door externe links te vervangen blijven bezoekers en crawlers op je domein, en linkvervorming voorkomt dat zoekmachines de oorspronkelijke bestemmingen indexeren. Houd er rekening mee dat zoekmachines echte externe verwijzingen waarderen. Wil je naar een belangrijke site verwijzen, voeg die dan toe aan Vertrouwde domeinen en laat de links ongewijzigd — daarom staat deze optie standaard uit. De doorverwijspagina waarschuwt bezoekers vriendelijk, toont de bestemming en biedt de mogelijkheid om te annuleren; linkvoorbeelden tonen bij aanwijzen de titel, afbeelding en beschrijving van de bestemming."
+
+#: includes/class-options.php:272 includes/class-options.php:281
+msgid "Recommended Setup"
+msgstr "Aanbevolen configuratie"
+
+#: includes/class-options.php:282
+msgid "Enable Replace External Links and the countdown redirection page."
+msgstr "Schakel Externe links vervangen en de doorverwijspagina met aftellen in."
+
+#: includes/class-options.php:283
+msgid "Keep Server-Side Redirection off, so visitors always see the signpost."
+msgstr "Laat doorverwijzing via de server uit, zodat bezoekers altijd de waarschuwingspagina zien."
+
+#: includes/class-options.php:284
+msgid "Add any domains you fully trust (such as your own network of sites) to Trusted Domains."
+msgstr "Voeg domeinen die je volledig vertrouwt (zoals je eigen netwerk van sites) toe aan Vertrouwde domeinen."
+
+#: includes/class-options.php:285
+msgid "Leave Open Graph and Link Preview enabled, so visitors get the richest possible hover experience."
+msgstr "Laat Open Graph en Linkvoorbeeld ingeschakeld voor de meest complete ervaring bij aanwijzen."
+
+#: includes/class-options.php:292 includes/class-options.php:296
+msgid "What is Open Graph?"
+msgstr "Wat is Open Graph?"
+
+#: includes/class-options.php:297
+msgid "Open Graph is a protocol created by Facebook that lets any web page describe itself with a few standard meta tags placed in its HTML head. When a page supports Open Graph, it declares a title, a description, and an image that social networks and other tools can read to render a rich card for the link instead of a bare URL."
+msgstr "Open Graph is een protocol van Facebook waarmee webpagina's zichzelf beschrijven met standaard metatags in de HTML-head. Een pagina met Open Graph vermeldt een titel, beschrijving en afbeelding die sociale netwerken en andere hulpmiddelen kunnen gebruiken om een uitgebreide linkkaart te tonen in plaats van alleen een URL."
+
+#: includes/class-options.php:307
+msgid "For more information:"
+msgstr "Meer informatie:"
+
+#: includes/class-options.php:309
+msgid "Plugin page on WordPress.org"
+msgstr "Pluginpagina op WordPress.org"
+
+#: includes/class-options.php:311
+msgid "Support forum"
+msgstr "Ondersteuningsforum"
+
+#: includes/class-options.php:406 includes/class-options.php:1016
+msgid "Redirection Page"
+msgstr "Doorverwijspagina"
+
+#: includes/class-options.php:434
+msgid "Redirectingâ€¦"
+msgstr "Doorsturen…"
+
+#: includes/class-options.php:577
+msgid "Your input for trusted domains is not valid. Please enter domains or IPs in each line, and you can add comments by starting a line with #."
+msgstr "De invoer voor vertrouwde domeinen is ongeldig. Voer per regel een domein of IP-adres in. Je kunt opmerkingen toevoegen door een regel met # te beginnen."
+
+#: includes/class-options.php:766
+msgid "Settings"
+msgstr "Instellingen"
+
+#: includes/class-options.php:840
+msgid "Search"
+msgstr "Zoeken"
+
+#: includes/class-options.php:925
+msgid "Replace External Links"
+msgstr "Externe links vervangen"
+
+#: includes/class-options.php:934
+msgid "Enable external link replacement"
+msgstr "Externe links vervangen inschakelen"
+
+#: includes/class-options.php:938
+msgid "Enable this option to automatically replace external links on the page with internal links. Each internal link will include a parameter used for redirecting users to the corresponding external URL. Not recommended if SEO is a priority for your site."
+msgstr "Schakel deze optie in om externe links op de pagina automatisch te vervangen door interne links. Elke interne link bevat een parameter om gebruikers naar de bijbehorende externe URL door te sturen. Niet aanbevolen als SEO een prioriteit is voor je site."
+
+#: includes/class-options.php:948
+msgid "Distort External Links"
+msgstr "Externe links vervormen"
+
+#: includes/class-options.php:958
+msgid "Apply link obfuscation to external links."
+msgstr "Linkvervorming toepassen op externe links."
+
+#: includes/class-options.php:964
+msgid "This can prevent search engines from easily discovering external links on your website, but it may have negative implications for SEO."
+msgstr "Hierdoor kunnen zoekmachines externe links op je website minder makkelijk ontdekken, maar dit kan nadelige gevolgen hebben voor SEO."
+
+#: includes/class-options.php:974
+msgid "Trusted Domains"
+msgstr "Vertrouwde domeinen"
+
+#: includes/class-options.php:983
+msgid "Enter each domain or IP address on a new line, without the scheme (e.g., http:// or https://), subdomain, or path — only the root domain (e.g., example.com). You can add comments by starting a line with #."
+msgstr "Voer elk domein of IP-adres op een nieuwe regel in, zonder schema (zoals http:// of https://), subdomein of pad — alleen het hoofddomein (zoals example.com). Begin een regel met # om een opmerking toe te voegen."
+
+#: includes/class-options.php:994
+msgid "Redirection Settings"
+msgstr "Doorverwijsinstellingen"
+
+#: includes/class-options.php:997
+msgid "Configure the redirection behavior for external links. Choose the redirection page containing a countdown timer, set the initial timer value, and optionally enable direct redirection without displaying the countdown page to visitors."
+msgstr "Configureer het doorsturen van externe links. Kies de doorverwijspagina met aftellen, stel de begintijd in en schakel desgewenst direct doorsturen in zonder de aftelpagina aan bezoekers te tonen."
+
+#: includes/class-options.php:1003
+msgid "Server-Side Redirection"
+msgstr "Doorverwijzing via de server"
+
+#: includes/class-options.php:1007
+msgid "Redirect before the page loads"
+msgstr "Doorsturen voordat de pagina is geladen"
+
+#: includes/class-options.php:1009
+msgid "If enabled, the redirection will happen before the page finishes loading. If disabled, the countdown page will be displayed."
+msgstr "Als dit is ingeschakeld, vindt de doorverwijzing plaats voordat de pagina volledig is geladen. Als dit is uitgeschakeld, wordt de aftelpagina getoond."
+
+#: includes/class-options.php:1020
+msgid "Select a page"
+msgstr "Selecteer een pagina"
+
+#: includes/class-options.php:1026
+msgid "Select a page to display the countdown timer before redirection (if server-side redirection is disabled). The page must contain the timer shortcode:"
+msgstr "Selecteer een pagina om de timer vóór het doorsturen te tonen (als doorverwijzing via de server is uitgeschakeld). De pagina moet de timer-shortcode bevatten:"
+
+#: includes/class-options.php:1034
+msgid "Countdown Timer (seconds)"
+msgstr "Afteltimer (seconden)"
+
+#: includes/class-options.php:1039
+msgid "Set the duration of the countdown timer between 3 and 15 seconds."
+msgstr "Stel de aftelduur in op 3 tot 15 seconden."
+
+#: includes/class-options.php:1048
+msgid "Link Preview Settings"
+msgstr "Instellingen voor linkvoorbeelden"
+
+#: includes/class-options.php:1051
+msgid "Customize the appearance and behavior of link previews using Tippy.js. Configure the theme, animation, and delay for the previews, and control whether Open Graph data (title, description, and image) is displayed when hovering over links."
+msgstr "Pas het uiterlijk en gedrag van linkvoorbeelden aan met Tippy.js. Configureer thema, animatie en vertraging, en bepaal of Open Graph-gegevens (titel, beschrijving en afbeelding) worden getoond wanneer je links aanwijst."
+
+#: includes/class-options.php:1058
+msgid "Open Graph"
+msgstr "Open Graph"
+
+#: includes/class-options.php:1064
+msgid "Retrieve Open Graph information"
+msgstr "Open Graph-informatie ophalen"
+
+#: includes/class-options.php:1067
+msgid "Enable this option to automatically fetch the Open Graph title, image, and description of external links."
+msgstr "Schakel deze optie in om automatisch de Open Graph-titel, afbeelding en beschrijving van externe links op te halen."
+
+#: includes/class-options.php:1074
+msgid "Enable Link Preview"
+msgstr "Linkvoorbeeld inschakelen"
+
+#: includes/class-options.php:1080
+msgid "Enables link preview on mouse hover."
+msgstr "Linkvoorbeeld tonen wanneer je met de muis over een link beweegt."
+
+#: includes/class-options.php:1087
+msgid "Theme"
+msgstr "Thema"
+
+#: includes/class-options.php:1103
+msgid "Animation"
+msgstr "Animatie"
+
+#: includes/class-options.php:1108
+msgid "Fade"
+msgstr "Vervagen"
+
+#: includes/class-options.php:1111
+msgid "Shift Away"
+msgstr "Naar buiten schuiven"
+
+#: includes/class-options.php:1114
+msgid "Shift Toward"
+msgstr "Naar binnen schuiven"
+
+#: includes/class-options.php:1117
+msgid "Scale"
+msgstr "Schalen"
+
+#: includes/class-options.php:1120
+msgid "Perspective"
+msgstr "Perspectief"
+
+#: includes/class-options.php:1128
+msgid "Delay"
+msgstr "Vertraging"
+
+#: includes/class-options.php:1133
+msgid "The delay for displaying the link preview, in milliseconds."
+msgstr "De vertraging voordat het linkvoorbeeld wordt getoond, in milliseconden."
+
+#: includes/class-options.php:1143
+msgid "Asset Control"
+msgstr "Bronnen beheren"
+
+#: includes/class-options.php:1146
+msgid "Manage the assets used by the plugin, such as Tippy.js and Popper.js, to avoid conflicts with other plugins. Enable or disable Tippy.js and Popper.js based on your requirements."
+msgstr "Beheer de bronnen die de plugin gebruikt, zoals Tippy.js en Popper.js, om conflicten met andere plugins te voorkomen. Schakel ze naar behoefte in of uit."
+
+#: includes/class-options.php:1153
+msgid "Tippy.js"
+msgstr "Tippy.js"
+
+#: includes/class-options.php:1158
+msgid "Enqueue Tippy.js"
+msgstr "Tippy.js laden"
+
+#: includes/class-options.php:1161
+msgid "Disable this option if Tippy.js is already present in your theme or other plugins."
+msgstr "Schakel deze optie uit als Tippy.js al door je thema of een andere plugin wordt geladen."
+
+#: includes/class-options.php:1169
+msgid "Popper.js"
+msgstr "Popper.js"
+
+#: includes/class-options.php:1175
+msgid "Enqueue Popper.js"
+msgstr "Popper.js laden"
+
+#: includes/class-options.php:1178
+msgid "Disable this option if Popper.js is already present in your theme or other plugins."
+msgstr "Schakel deze optie uit als Popper.js al door je thema of een andere plugin wordt geladen."
+
+#: includes/class-options.php:1188
+msgid "Cache Control"
+msgstr "Cachebeheer"
+
+#: includes/class-options.php:1191
+msgid "Manage the data cached by the plugin, such as response headers and Open Graph data."
+msgstr "Beheer de gegevens die de plugin in de cache opslaat, zoals antwoordheaders en Open Graph-gegevens."
+
+#: includes/class-options.php:1198
+msgid "Cache Duration"
+msgstr "Cacheduur"
+
+#: includes/class-options.php:1204
+msgid "1 Day"
+msgstr "1 dag"
+
+#: includes/class-options.php:1205
+msgid "1 Week"
+msgstr "1 week"
+
+#: includes/class-options.php:1206
+msgid "1 Month"
+msgstr "1 maand"
+
+#: includes/class-options.php:1207
+msgid "1 Year"
+msgstr "1 jaar"
+
+#: includes/class-options.php:1212
+msgid "The cache duration in seconds, between 1 day (86400) and 1 year (31536000)."
+msgstr "Stel de cacheduur in tussen 1 dag (86400) en 1 jaar (31536000)."
+
+#: includes/class-options.php:1220
+msgid "Sitemap Post Types"
+msgstr "Sitemap-berichttypen"
+
+#: includes/class-options.php:1226
+msgid "Post types included in the Link Graph tab, separated by commas (default: post,page). Only registered public post types are accepted."
+msgstr "Typ de berichttypen voor het tabblad Linkgrafiek, gescheiden door komma's (standaard: post,page). Alleen geregistreerde openbare berichttypen worden geaccepteerd."
+
+#: includes/class-options.php:1233
+msgid "Cached Data"
+msgstr "Gecachte gegevens"
+
+#: includes/class-options.php:1237
+msgid "Here you can clear the cached data."
+msgstr "Hier kun je de gecachte gegevens wissen."
+
+#: includes/class-options.php:1240
+msgid "Are you sure you want to clear the cache? This will remove all cached data and it will be rebuilt on the next visit."
+msgstr "Weet je zeker dat je de cache wilt wissen? Alle gecachte gegevens worden verwijderd en bij het volgende bezoek opnieuw opgebouwd."
+
+#: includes/class-options.php:1241
+msgid "Clear the cache"
+msgstr "Cache wissen"
+
+#: includes/class-options.php:1252
+msgid "Are you sure you want to reset all settings to their default values? This cannot be undone."
+msgstr "Weet je zeker dat je alle instellingen wilt terugzetten naar de standaardwaarden? Dit kan niet ongedaan worden gemaakt."
+
+#: includes/class-options.php:1253
+msgid "Reset All Settings"
+msgstr "Alle instellingen herstellen"
+
+#: includes/class-queue-widget.php:96
+msgid "External Links Status"
+msgstr "Status externe links"
+
+#: includes/class-queue-widget.php:141
+msgid "Total items"
+msgstr "Totaal aantal items"
+
+#: includes/class-queue-widget.php:142 includes/class-queue-widget.php:235
+msgid "The queue is empty. Nothing to show yet."
+msgstr "De wachtrij is leeg. Er is nog niets om weer te geven."
+
+#: includes/class-queue-widget.php:145 includes/class-queue-widget.php:254
+msgid "OK (2xx/3xx)"
+msgstr "OK (2xx/3xx)"
+
+#: includes/class-queue-widget.php:146
+msgid "Other"
+msgstr "Overig"
+
+#: includes/class-queue-widget.php:147 includes/class-queue-widget.php:268
+msgid "items"
+msgstr "items"
+
+#: includes/class-queue-widget.php:148 includes/class-queue-widget.php:277
+msgid "View queue"
+msgstr "Wachtrij bekijken"
+
+#: includes/class-queue-widget.php:265
+msgid "Donut chart of queue item statuses"
+msgstr "Ringdiagram van de statussen van wachtrij-items"

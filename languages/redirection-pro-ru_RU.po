@@ -1,0 +1,470 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Redirection PRO 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/redirection-pro/\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru_RU\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"X-Domain: redirection-pro\n"
+
+#: includes/class-async-http-agent.php:153
+msgid "Every 90 seconds"
+msgstr "Каждые 90 секунд"
+
+#: includes/class-async-http-table.php:48
+msgid "From"
+msgstr "От"
+
+#: includes/class-async-http-table.php:49
+msgid "To"
+msgstr "Кому"
+
+#: includes/class-async-http-table.php:50
+msgid "Start"
+msgstr "Начало"
+
+#: includes/class-async-http-table.php:51
+msgid "Status"
+msgstr "Статус"
+
+#: includes/class-async-http-table.php:164 includes/class-options.php:738
+msgid "Delete"
+msgstr "Удалить"
+
+#: includes/class-async-http-table.php:202
+msgid "View Page"
+msgstr "Просмотреть страницу"
+
+#: includes/class-async-http-table.php:207
+msgid "View Target"
+msgstr "Просмотреть цель"
+
+#: includes/class-async-http-table.php:278
+msgid "Pending..."
+msgstr "В ожидании..."
+
+#: includes/class-core.php:523
+msgid "Oops! Something went wrong!"
+msgstr "Упс! Что-то пошло не так!"
+
+#: includes/class-core.php:528
+msgid "You will be redirected to %1$s in %2$s seconds."
+msgstr "Вы будете перенаправлены на %1$s через %2$s сек."
+
+#: includes/class-link-graph.php:88 includes/class-link-graph.php:114
+msgid "You are not allowed to do that."
+msgstr "У вас нет разрешения на это действие."
+
+#: includes/class-link-graph.php:206
+msgid "Redirection PRO — Link Graph"
+msgstr "Redirection PRO — Граф ссылок"
+
+#: includes/class-link-graph.php:207 includes/class-link-graph.php:647 includes/class-options.php:694
+msgid "Link Graph"
+msgstr "Граф ссылок"
+
+#: includes/class-link-graph.php:252
+msgid "Loading link graph…"
+msgstr "Загрузка графа ссылок…"
+
+#: includes/class-link-graph.php:253
+msgid "The link graph is empty. Publish some pages first."
+msgstr "Граф ссылок пуст. Сначала опубликуйте несколько страниц."
+
+#: includes/class-link-graph.php:254 includes/class-queue-widget.php:143 includes/class-queue-widget.php:248
+msgid "Pending"
+msgstr "В ожидании"
+
+#: includes/class-link-graph.php:255 includes/class-queue-widget.php:144 includes/class-queue-widget.php:251
+msgid "Error"
+msgstr "Ошибка"
+
+#: includes/class-link-graph.php:256
+msgid "OK"
+msgstr "ОК"
+
+#: includes/class-link-graph.php:257
+msgid "outgoing links"
+msgstr "исходящие ссылки"
+
+#: includes/class-link-graph.php:642 includes/class-options.php:169 includes/class-options.php:170 includes/class-options.php:858 includes/class-options.php:907
+msgid "Redirection PRO"
+msgstr "Redirection PRO"
+
+#: includes/class-link-graph.php:645 includes/class-options.php:692
+msgid "General Settings"
+msgstr "Общие настройки"
+
+#: includes/class-link-graph.php:646 includes/class-options.php:180 includes/class-options.php:181 includes/class-options.php:693
+msgid "Queue"
+msgstr "Очередь"
+
+#: includes/class-link-graph.php:652
+msgid "Link graph dendrogram. Drag to pan, scroll to zoom."
+msgstr "Древовидный граф ссылок. Перетаскивайте для перемещения и прокручивайте для масштабирования."
+
+#: includes/class-link-graph.php:658
+msgid "Graph view"
+msgstr "Представление графа"
+
+#: includes/class-link-graph.php:660
+msgid "Outbound"
+msgstr "Исходящие"
+
+#: includes/class-link-graph.php:662
+msgid "Inbound"
+msgstr "Входящие"
+
+#: includes/class-link-graph.php:665
+msgid "Drag to pan · Scroll to zoom"
+msgstr "Перетаскивайте для перемещения · прокручивайте для масштабирования"
+
+#: includes/class-link-graph.php:669
+msgid "Toggle queue status panel"
+msgstr "Показать или скрыть панель состояния очереди"
+
+#: includes/class-link-graph.php:676
+msgid "Enter full screen"
+msgstr "На весь экран"
+
+#: includes/class-options.php:256
+msgid "Overview"
+msgstr "Обзор"
+
+#: includes/class-options.php:262
+msgid "What does Redirection PRO do?"
+msgstr "Что делает Redirection PRO?"
+
+#: includes/class-options.php:263
+msgid "Every time a visitor clicks an external link on your site, they leave your website entirely — often without realizing it, and sometimes to a page that no longer exists. Redirection PRO sits between your content and those outside links, giving you control over the moment a visitor leaves your site."
+msgstr "Когда посетитель нажимает внешнюю ссылку на вашем сайте, он покидает сайт — часто не замечая этого, а иногда попадая на уже несуществующую страницу. Redirection PRO находится между вашим содержимым и внешними ссылками, позволяя вам управлять моментом ухода посетителя."
+
+#: includes/class-options.php:264
+msgid "Effect on SEO and user experience"
+msgstr "Влияние на SEO и удобство использования"
+
+#: includes/class-options.php:265
+msgid "Replacing external links keeps visitors and crawlers on your domain, and link obfuscation prevents search engines from indexing the raw destinations. Keep in mind that search engines value genuine outgoing references, so if a site is important to cite, add it to the Trusted Domains list and leave its links untouched — this is why the option ships disabled by default. For visitors, the redirect page acts as a friendly signpost: it tells them they are leaving your site, shows the destination, and gives them a moment to cancel, while link previews surface the destination title, image, and description on hover so they can judge a link before clicking it."
+msgstr "Замена внешних ссылок удерживает посетителей и поисковых роботов в вашем домене, а обфускация ссылок не позволяет поисковым системам индексировать исходные адреса. Помните, что поисковые системы ценят настоящие внешние ссылки: если важно сослаться на сайт, добавьте его в список доверенных доменов и не изменяйте его ссылки — поэтому этот параметр по умолчанию отключён. Для посетителей страница перенаправления служит понятным указателем: сообщает об уходе с сайта, показывает адрес назначения и позволяет отменить переход; при наведении предварительный просмотр показывает заголовок, изображение и описание страницы."
+
+#: includes/class-options.php:272 includes/class-options.php:281
+msgid "Recommended Setup"
+msgstr "Рекомендуемая настройка"
+
+#: includes/class-options.php:282
+msgid "Enable Replace External Links and the countdown redirection page."
+msgstr "Включите замену внешних ссылок и страницу перенаправления с обратным отсчётом."
+
+#: includes/class-options.php:283
+msgid "Keep Server-Side Redirection off, so visitors always see the signpost."
+msgstr "Отключите перенаправление на стороне сервера, чтобы посетители всегда видели страницу-предупреждение."
+
+#: includes/class-options.php:284
+msgid "Add any domains you fully trust (such as your own network of sites) to Trusted Domains."
+msgstr "Добавьте полностью доверенные домены (например, собственную сеть сайтов) в список доверенных."
+
+#: includes/class-options.php:285
+msgid "Leave Open Graph and Link Preview enabled, so visitors get the richest possible hover experience."
+msgstr "Оставьте Open Graph и предварительный просмотр ссылок включёнными, чтобы посетители получали максимум информации при наведении."
+
+#: includes/class-options.php:292 includes/class-options.php:296
+msgid "What is Open Graph?"
+msgstr "Что такое Open Graph?"
+
+#: includes/class-options.php:297
+msgid "Open Graph is a protocol created by Facebook that lets any web page describe itself with a few standard meta tags placed in its HTML head. When a page supports Open Graph, it declares a title, a description, and an image that social networks and other tools can read to render a rich card for the link instead of a bare URL."
+msgstr "Open Graph — протокол, созданный Facebook, который позволяет веб-странице описывать себя с помощью стандартных метатегов в HTML-разделе head. Страница с поддержкой Open Graph указывает заголовок, описание и изображение, которые социальные сети и другие инструменты используют для отображения карточки ссылки вместо обычного адреса."
+
+#: includes/class-options.php:307
+msgid "For more information:"
+msgstr "Дополнительная информация:"
+
+#: includes/class-options.php:309
+msgid "Plugin page on WordPress.org"
+msgstr "Страница плагина на WordPress.org"
+
+#: includes/class-options.php:311
+msgid "Support forum"
+msgstr "Форум поддержки"
+
+#: includes/class-options.php:406 includes/class-options.php:1016
+msgid "Redirection Page"
+msgstr "Страница перенаправления"
+
+#: includes/class-options.php:434
+msgid "Redirectingâ€¦"
+msgstr "Перенаправление…"
+
+#: includes/class-options.php:577
+msgid "Your input for trusted domains is not valid. Please enter domains or IPs in each line, and you can add comments by starting a line with #."
+msgstr "Введённые доверенные домены указаны неверно. Введите домены или IP-адреса по одному в строке. Комментарии можно добавлять, начиная строку с #."
+
+#: includes/class-options.php:766
+msgid "Settings"
+msgstr "Настройки"
+
+#: includes/class-options.php:840
+msgid "Search"
+msgstr "Поиск"
+
+#: includes/class-options.php:925
+msgid "Replace External Links"
+msgstr "Замена внешних ссылок"
+
+#: includes/class-options.php:934
+msgid "Enable external link replacement"
+msgstr "Включить замену внешних ссылок"
+
+#: includes/class-options.php:938
+msgid "Enable this option to automatically replace external links on the page with internal links. Each internal link will include a parameter used for redirecting users to the corresponding external URL. Not recommended if SEO is a priority for your site."
+msgstr "Включите этот параметр, чтобы автоматически заменять внешние ссылки на странице внутренними. Каждая внутренняя ссылка будет содержать параметр для перенаправления пользователя на соответствующий внешний адрес. Не рекомендуется, если SEO важно для вашего сайта."
+
+#: includes/class-options.php:948
+msgid "Distort External Links"
+msgstr "Обфускация внешних ссылок"
+
+#: includes/class-options.php:958
+msgid "Apply link obfuscation to external links."
+msgstr "Применить обфускацию ссылок к внешним ссылкам."
+
+#: includes/class-options.php:964
+msgid "This can prevent search engines from easily discovering external links on your website, but it may have negative implications for SEO."
+msgstr "Это может затруднить поисковым системам обнаружение внешних ссылок на сайте, но может отрицательно повлиять на SEO."
+
+#: includes/class-options.php:974
+msgid "Trusted Domains"
+msgstr "Доверенные домены"
+
+#: includes/class-options.php:983
+msgid "Enter each domain or IP address on a new line, without the scheme (e.g., http:// or https://), subdomain, or path — only the root domain (e.g., example.com). You can add comments by starting a line with #."
+msgstr "Укажите каждый домен или IP-адрес с новой строки, без схемы (например, http:// или https://), поддомена и пути — только основной домен (например, example.com). Комментарии можно добавлять, начиная строку с #."
+
+#: includes/class-options.php:994
+msgid "Redirection Settings"
+msgstr "Настройки перенаправления"
+
+#: includes/class-options.php:997
+msgid "Configure the redirection behavior for external links. Choose the redirection page containing a countdown timer, set the initial timer value, and optionally enable direct redirection without displaying the countdown page to visitors."
+msgstr "Настройте перенаправление внешних ссылок. Выберите страницу с обратным отсчётом, задайте начальное значение таймера и при необходимости включите прямое перенаправление без показа страницы обратного отсчёта."
+
+#: includes/class-options.php:1003
+msgid "Server-Side Redirection"
+msgstr "Перенаправление на стороне сервера"
+
+#: includes/class-options.php:1007
+msgid "Redirect before the page loads"
+msgstr "Перенаправлять до загрузки страницы"
+
+#: includes/class-options.php:1009
+msgid "If enabled, the redirection will happen before the page finishes loading. If disabled, the countdown page will be displayed."
+msgstr "Если параметр включён, перенаправление произойдёт до завершения загрузки страницы. Если отключён, будет показана страница обратного отсчёта."
+
+#: includes/class-options.php:1020
+msgid "Select a page"
+msgstr "Выберите страницу"
+
+#: includes/class-options.php:1026
+msgid "Select a page to display the countdown timer before redirection (if server-side redirection is disabled). The page must contain the timer shortcode:"
+msgstr "Выберите страницу для показа таймера перед перенаправлением (если перенаправление на стороне сервера отключено). На странице должен быть шорткод таймера:"
+
+#: includes/class-options.php:1034
+msgid "Countdown Timer (seconds)"
+msgstr "Таймер обратного отсчёта (секунды)"
+
+#: includes/class-options.php:1039
+msgid "Set the duration of the countdown timer between 3 and 15 seconds."
+msgstr "Задайте длительность обратного отсчёта от 3 до 15 секунд."
+
+#: includes/class-options.php:1048
+msgid "Link Preview Settings"
+msgstr "Настройки предварительного просмотра ссылок"
+
+#: includes/class-options.php:1051
+msgid "Customize the appearance and behavior of link previews using Tippy.js. Configure the theme, animation, and delay for the previews, and control whether Open Graph data (title, description, and image) is displayed when hovering over links."
+msgstr "Настройте внешний вид и поведение предварительного просмотра ссылок с помощью Tippy.js. Выберите тему, анимацию и задержку, а также укажите, показывать ли данные Open Graph (заголовок, описание и изображение) при наведении на ссылку."
+
+#: includes/class-options.php:1058
+msgid "Open Graph"
+msgstr "Open Graph"
+
+#: includes/class-options.php:1064
+msgid "Retrieve Open Graph information"
+msgstr "Получать данные Open Graph"
+
+#: includes/class-options.php:1067
+msgid "Enable this option to automatically fetch the Open Graph title, image, and description of external links."
+msgstr "Включите этот параметр, чтобы автоматически получать заголовок, изображение и описание Open Graph для внешних ссылок."
+
+#: includes/class-options.php:1074
+msgid "Enable Link Preview"
+msgstr "Включить предварительный просмотр ссылок"
+
+#: includes/class-options.php:1080
+msgid "Enables link preview on mouse hover."
+msgstr "Показывать предварительный просмотр ссылки при наведении мыши."
+
+#: includes/class-options.php:1087
+msgid "Theme"
+msgstr "Тема"
+
+#: includes/class-options.php:1103
+msgid "Animation"
+msgstr "Анимация"
+
+#: includes/class-options.php:1108
+msgid "Fade"
+msgstr "Затухание"
+
+#: includes/class-options.php:1111
+msgid "Shift Away"
+msgstr "Сдвиг от"
+
+#: includes/class-options.php:1114
+msgid "Shift Toward"
+msgstr "Сдвиг к"
+
+#: includes/class-options.php:1117
+msgid "Scale"
+msgstr "Масштаб"
+
+#: includes/class-options.php:1120
+msgid "Perspective"
+msgstr "Перспектива"
+
+#: includes/class-options.php:1128
+msgid "Delay"
+msgstr "Задержка"
+
+#: includes/class-options.php:1133
+msgid "The delay for displaying the link preview, in milliseconds."
+msgstr "Задержка перед показом предварительного просмотра ссылки, в миллисекундах."
+
+#: includes/class-options.php:1143
+msgid "Asset Control"
+msgstr "Управление ресурсами"
+
+#: includes/class-options.php:1146
+msgid "Manage the assets used by the plugin, such as Tippy.js and Popper.js, to avoid conflicts with other plugins. Enable or disable Tippy.js and Popper.js based on your requirements."
+msgstr "Управляйте ресурсами плагина, например Tippy.js и Popper.js, чтобы избежать конфликтов с другими плагинами. Включайте или отключайте их по необходимости."
+
+#: includes/class-options.php:1153
+msgid "Tippy.js"
+msgstr "Tippy.js"
+
+#: includes/class-options.php:1158
+msgid "Enqueue Tippy.js"
+msgstr "Подключать Tippy.js"
+
+#: includes/class-options.php:1161
+msgid "Disable this option if Tippy.js is already present in your theme or other plugins."
+msgstr "Отключите этот параметр, если Tippy.js уже подключён вашей темой или другим плагином."
+
+#: includes/class-options.php:1169
+msgid "Popper.js"
+msgstr "Popper.js"
+
+#: includes/class-options.php:1175
+msgid "Enqueue Popper.js"
+msgstr "Подключать Popper.js"
+
+#: includes/class-options.php:1178
+msgid "Disable this option if Popper.js is already present in your theme or other plugins."
+msgstr "Отключите этот параметр, если Popper.js уже подключён вашей темой или другим плагином."
+
+#: includes/class-options.php:1188
+msgid "Cache Control"
+msgstr "Управление кэшем"
+
+#: includes/class-options.php:1191
+msgid "Manage the data cached by the plugin, such as response headers and Open Graph data."
+msgstr "Управляйте данными кэша плагина, например заголовками ответов и данными Open Graph."
+
+#: includes/class-options.php:1198
+msgid "Cache Duration"
+msgstr "Срок хранения кэша"
+
+#: includes/class-options.php:1204
+msgid "1 Day"
+msgstr "1 день"
+
+#: includes/class-options.php:1205
+msgid "1 Week"
+msgstr "1 неделя"
+
+#: includes/class-options.php:1206
+msgid "1 Month"
+msgstr "1 месяц"
+
+#: includes/class-options.php:1207
+msgid "1 Year"
+msgstr "1 год"
+
+#: includes/class-options.php:1212
+msgid "The cache duration in seconds, between 1 day (86400) and 1 year (31536000)."
+msgstr "Задайте срок хранения кэша от 1 дня (86400) до 1 года (31536000)."
+
+#: includes/class-options.php:1220
+msgid "Sitemap Post Types"
+msgstr "Типы записей карты сайта"
+
+#: includes/class-options.php:1226
+msgid "Post types included in the Link Graph tab, separated by commas (default: post,page). Only registered public post types are accepted."
+msgstr "Перечислите через запятую типы записей для вкладки графа ссылок (по умолчанию: post,page). Допускаются только зарегистрированные общедоступные типы записей."
+
+#: includes/class-options.php:1233
+msgid "Cached Data"
+msgstr "Кэшированные данные"
+
+#: includes/class-options.php:1237
+msgid "Here you can clear the cached data."
+msgstr "Здесь можно очистить кэшированные данные."
+
+#: includes/class-options.php:1240
+msgid "Are you sure you want to clear the cache? This will remove all cached data and it will be rebuilt on the next visit."
+msgstr "Вы уверены, что хотите очистить кэш? Все кэшированные данные будут удалены и созданы заново при следующем посещении."
+
+#: includes/class-options.php:1241
+msgid "Clear the cache"
+msgstr "Очистить кэш"
+
+#: includes/class-options.php:1252
+msgid "Are you sure you want to reset all settings to their default values? This cannot be undone."
+msgstr "Вы уверены, что хотите сбросить все настройки к значениям по умолчанию? Это действие нельзя отменить."
+
+#: includes/class-options.php:1253
+msgid "Reset All Settings"
+msgstr "Сбросить все настройки"
+
+#: includes/class-queue-widget.php:96
+msgid "External Links Status"
+msgstr "Состояние внешних ссылок"
+
+#: includes/class-queue-widget.php:141
+msgid "Total items"
+msgstr "Всего элементов"
+
+#: includes/class-queue-widget.php:142 includes/class-queue-widget.php:235
+msgid "The queue is empty. Nothing to show yet."
+msgstr "Очередь пуста. Пока нечего показывать."
+
+#: includes/class-queue-widget.php:145 includes/class-queue-widget.php:254
+msgid "OK (2xx/3xx)"
+msgstr "ОК (2xx/3xx)"
+
+#: includes/class-queue-widget.php:146
+msgid "Other"
+msgstr "Другое"
+
+#: includes/class-queue-widget.php:147 includes/class-queue-widget.php:268
+msgid "items"
+msgstr "элементов"
+
+#: includes/class-queue-widget.php:148 includes/class-queue-widget.php:277
+msgid "View queue"
+msgstr "Открыть очередь"
+
+#: includes/class-queue-widget.php:265
+msgid "Donut chart of queue item statuses"
+msgstr "Кольцевая диаграмма состояния элементов очереди"

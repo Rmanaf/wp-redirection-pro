@@ -1,3 +1,9 @@
+# Redirection PRO
+
+**English** | [فارسی](README.fa.md) | [Русский](README.ru.md) | [简体中文](README.zh-CN.md) | [Nederlands](README.nl.md)
+
+---
+
 Redirection PRO is a plugin that enhances your WordPress website by fetching and displaying the link preview for each external link. It also creates a gateway for redirection that informs the user that they are leaving your website. It helps you improve the SEO performance of your website by preventing the user from opening broken external links through your website. This way, you can avoid losing traffic and ranking due to 404 errors and bad user experience.
 
 ## Key Features
@@ -25,6 +31,12 @@ Redirection PRO is a plugin that enhances your WordPress website by fetching and
 
 4. **Q: What should I consider while using this plugin?**  
    A: It's important to note that this plugin can have an impact on your website's SEO ranking. As such, consider using other practices to optimize your SEO instead of relying solely on external links. The plugin allows you to exclude trusted websites from the link replacement process, enabling you to strike a balance between SEO optimization and link management.
+
+## Installation
+
+1. Upload the `redirection-pro` folder to the `/wp-content/plugins/` directory.
+2. Activate the plugin through the 'Plugins' menu in WordPress.
+3. Configure the plugin settings from the 'Redirection PRO' menu in the WordPress admin area.
 
 ## License
 

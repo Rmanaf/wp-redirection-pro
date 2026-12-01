@@ -44,6 +44,14 @@ final class Core extends SingletonClass
         // Create an instance of PageLoader with the cache duration from the options.
         PageLoader::create($optionValues['cache_duration']);
 
+        // Create an instance of the QueueWidget for the dashboard donut chart.
+        // It takes the AsyncHttpAgent instance as a parameter.
+        QueueWidget::create(self::$_httpHandler);
+
+        // Create an instance of the LinkGraph class for the dendrogram tab.
+        // It takes the AsyncHttpAgent and Options instances as parameters.
+        LinkGraph::create(self::$_httpHandler, self::$_options);
+
     }
 
 
@@ -113,6 +121,36 @@ final class Core extends SingletonClass
     /**
      * @since 1.0.0
      */
+    /**
+     * Resolves the absolute URL of the page currently being rendered.
+     *
+     * Used as the `from` side of a link-graph edge: on singular requests this is
+     * the permalink, everywhere else it is the current request URI.
+     *
+     * @return string Absolute URL of the current page.
+     */
+    private function _current_url()
+    {
+        if (is_singular()) {
+            $permalink = get_permalink();
+
+            if (is_string($permalink) && '' !== $permalink) {
+                return $permalink;
+            }
+        }
+
+        $scheme = is_ssl() ? 'https' : 'http';
+        $host   = isset($_SERVER['HTTP_HOST']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])) : '';
+        $uri    = isset($_SERVER['REQUEST_URI']) ? sanitize_text_field(wp_unslash($_SERVER['REQUEST_URI'])) : '';
+
+        return esc_url_raw($scheme . '://' . $host . $uri);
+    }
+
+
+
+    /**
+     * @since 1.0.0
+     */
     private function _get_preview($url)
     {
         if($info = $this->_retrieve_url_info($url)){
@@ -138,6 +176,12 @@ final class Core extends SingletonClass
         add_action('wp_enqueue_scripts', array($this, '_enqueue_scripts'));
         add_action('wp_footer', array($this, '_print_templates'));
 
+        // When the permalink settings change, every stored URL (queue
+        // sources, graph edges, cached page lists) becomes stale. Reset
+        // the queue and the graph so both are rebuilt with the new
+        // permalinks as pages are rendered and crawled again.
+        add_action('permalink_structure_changed', array($this, '_on_permalink_changed'), 10, 2);
+
         add_filter('the_content', array($this, '_filter_content'));
         add_filter('comment_text', array($this, '_filter_content'));
         add_filter('wp_nav_menu_items', array($this, '_filter_content'));
@@ -146,7 +190,7 @@ final class Core extends SingletonClass
         /*
             TODO:
 
-            add_filter('block_core_navigation_render_inner_blocks' , function($blocks){   
+            add_filter('block_core_navigation_render_inner_blocks' , function($blocks){
                 foreach($blocks as $block){
                     if($block->name == 'core/navigation-link'){
                         $block->parsed_block['attrs']['url'] = self::_get_redirection_url( $block->parsed_block['attrs']['url'] );
@@ -157,7 +201,7 @@ final class Core extends SingletonClass
         */
 
 
-        
+
 
     }
 
@@ -236,7 +280,7 @@ final class Core extends SingletonClass
 
             $host = parse_url($url, PHP_URL_HOST);
             $trusted = array_map('strtolower', array_map('trim', explode(PHP_EOL, $trusted_domains)));
-            $trusted = apply_filters('redirection-pro_trusted-domains', $trusted);
+            $trusted = apply_filters('redirection-pro_trusted-domains-array', $trusted);
 
 
             if ($enable_replace && !in_array($host, $trusted)) {
@@ -264,7 +308,7 @@ final class Core extends SingletonClass
      * Filter the content and replace external links with internal links containing the redirect parameter.
      *
      * @since 1.0.0
-     * 
+     *
      * @access private
      *
      * @param string $content The post content.
@@ -297,6 +341,11 @@ final class Core extends SingletonClass
 
             // Check if the link points to an external URL
             if ($redirect_url !== $link_url) {
+
+                // Record the link-graph edge (from = current page, to = external
+                // URL) so the dendrogram can show this link under every page
+                // that links to it, not only the one that discovered it first.
+                LinkGraphEdges::upsert($this->_current_url(), $link_url);
 
                 // Check if 'rel' attribute exists in link_attributes
                 if (strpos($link_attributes, 'rel=') === false) {
@@ -351,6 +400,12 @@ final class Core extends SingletonClass
                 }
 
                 return '<a' . $link_attributes . 'href="' . esc_attr($redirect_url) . '">';
+            } elseif (filter_var($link_url, FILTER_VALIDATE_URL)
+                && strpos($link_url, home_url()) !== false
+            ) {
+                // Internal link: record an inbound edge for the destination
+                // page (who links to me) so the data is available later.
+                LinkGraphEdges::upsert_inbound($this->_current_url(), $link_url);
             }
 
             // Return the original link unchanged
@@ -442,7 +497,7 @@ final class Core extends SingletonClass
      * Render the timer section with countdown and redirection.
      *
      * @since 1.0.0
-     * 
+     *
      * @access private
      *
      * @param array $atts Shortcode attributes.
@@ -487,28 +542,62 @@ final class Core extends SingletonClass
 
 
 
-    /** 
-     * 
+    /**
+     *
      * Checks if the referer is valid.
-     * 
-     * The function uses the **wp_get_referer()** function to get the referer and then 
-     * compares it with the **home_url()** function, which returns the URL of the site’s 
-     * homepage. If the referer is not empty and contains the home URL, the function returns 
-     * true. Otherwise, it returns false. 
-     * 
-     * *This function can be used to verify that a request is coming from the same site 
-     * and not from an external source, to prevent abusing the redirection page by passing 
-     * arbitrary destination links in the query string.* 
-     * 
+     *
+     * The function uses the **wp_get_referer()** function to get the referer and then
+     * compares it with the **home_url()** function, which returns the URL of the siteâ€™s
+     * homepage. If the referer is not empty and contains the home URL, the function returns
+     * true. Otherwise, it returns false.
+     *
+     * *This function can be used to verify that a request is coming from the same site
+     * and not from an external source, to prevent abusing the redirection page by passing
+     * arbitrary destination links in the query string.*
+     *
      * @since 1.0.0
-     * 
-     * @return bool 
-     */ 
+     *
+     * @return bool
+     */
     private function _is_valid_referer()
     {
         $referer = wp_get_referer();
         return $referer && (strpos($referer, home_url()) !== false);
     }
+
+
+    /**
+     * Reacts to a change of the permalink settings by flushing all data
+     * that is keyed on permalinks: the HTTP queue (its `from` field holds
+     * the permalink of the page that discovered the link), the link-graph
+     * edge map (sources and internal destinations are permalinks) and the
+     * graph's cached page-URL list.
+     *
+     * The queue and the graph repopulate automatically as the site is
+     * visited and crawled under the new permalink structure.
+     *
+     * @since 1.1.0
+     * @access public
+     *
+     * @param string $oldPermalink The previous permalink structure.
+     * @param string $newPermalink The new permalink structure.
+     * @return void
+     */
+    public function _on_permalink_changed($oldPermalink = '', $newPermalink = '')
+    {
+        // Empty the HTTP processing queue — every queued item carries the
+        // old permalink as its `from` URL.
+        AsyncHttpAgent::create()->reset_queue();
+
+        // Drop the link-graph edges (both `from` sources and internal `to`
+        // destinations are stored permalinks).
+        LinkGraphEdges::reset();
+
+        // Invalidate the graph's cached page-URL list so it is rebuilt
+        // from the new sitemap/permalinks instead of the 12-hour cache.
+        AsyncHttpAgent::create()->clear_caches('redirection-pro_link-graph-urls');
+    }
+
 
 
     /**

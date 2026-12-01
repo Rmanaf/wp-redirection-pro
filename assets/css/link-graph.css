@@ -1,0 +1,388 @@
+/*
+ * Redirection PRO â€” Link Graph dendrogram styles.
+ */
+
+.rp-link-graph {
+    position: relative;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: grab;
+}
+
+.rp-link-graph:active {
+    cursor: grabbing;
+}
+
+.rp-link-graph__viewport {
+    display: block;
+    width: 100%;
+    height: 640px;
+    touch-action: none;
+}
+
+.rp-link-graph__empty {
+    padding: 24px;
+    color: #646970;
+    text-align: center;
+}
+
+/* ------------------------------------------------- toolbar */
+.rp-link-graph__toolbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #646970;
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid #f0f0f1;
+}
+
+/* Shared styling for the toolbar icon buttons (queue + fullscreen). */
+.rp-link-graph__queue-toggle,
+.rp-link-graph__fullscreen-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 4px;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+    background: #fff;
+    color: #646970;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.rp-link-graph__queue-toggle:hover,
+.rp-link-graph__fullscreen-toggle:hover {
+    color: #1d2327;
+    border-color: #c3c4c7;
+}
+
+.rp-link-graph__queue-toggle:focus,
+.rp-link-graph__fullscreen-toggle:focus {
+    outline: 2px solid #2271b1;
+    outline-offset: 1px;
+}
+
+/* Active state while the queue overlay is open. */
+.rp-link-graph__queue-toggle[aria-expanded="true"] {
+    background: #f0f0f1;
+    color: #2271b1;
+    border-color: #c3c4c7;
+}
+
+/* Active state while the graph is maximized. */
+.rp-link-graph__fullscreen-toggle[aria-pressed="true"] {
+    background: #f0f0f1;
+    color: #2271b1;
+    border-color: #c3c4c7;
+}
+
+.rp-link-graph__queue-toggle svg,
+.rp-link-graph__fullscreen-toggle svg {
+    pointer-events: none; /* Clicks land on the button, not the glyph. */
+}
+
+/* Full-screen toggle reuses the queue-toggle button styling via the shared
+   icon-button rules below; only the maximize/minimize glyph swap differs. */
+.rp-link-graph__icon-minimize {
+    display: none; /* Hidden unless the graph is in full-screen mode. */
+}
+
+/* ------------------------------------------- outbound / inbound toggle */
+.rp-link-graph__view-toggle {
+    display: inline-flex;
+    border: 1px solid #dcdcde;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.rp-link-graph__view-btn {
+    margin: 0;
+    padding: 4px 12px;
+    border: none;
+    background: transparent;
+    color: #646970;
+    font-size: 12px;
+    line-height: 20px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* Hairline between the two segments of the toggle group. */
+.rp-link-graph__view-btn + .rp-link-graph__view-btn {
+    border-left: 1px solid #dcdcde;
+}
+
+.rp-link-graph__view-btn:hover {
+    color: #1d2327;
+    background: #f6f7f7;
+}
+
+.rp-link-graph__view-btn:focus-visible {
+    outline: 2px solid #2271b1;
+    outline-offset: -2px;
+}
+
+/* Active segment: pressed-in look, matching the other toolbar buttons. */
+.rp-link-graph__view-btn.is-active {
+    background: #f0f0f1;
+    color: #2271b1;
+}
+
+/* ----------------------------------------- inbound edge bundling chart */
+/* Curved ribbon between two pages on the inbound graph. */
+.rp-link-graph__ribbon {
+    fill: none;
+    stroke: #43a58d;
+    stroke-opacity: 0.35;
+    stroke-width: 1.25;
+}
+
+/* Page dot on the bundle circle. */
+.rp-link-graph__bundle-dot {
+    fill: #2271b1;
+}
+
+/* Bundling page labels. */
+g.rp-link-graph__bundle-label {
+    font-size: 10px;
+    fill: #1d2327;
+    direction: ltr;
+}
+
+.rp-link-graph.is-fullscreen .rp-link-graph__icon-maximize {
+    display: none;
+}
+
+.rp-link-graph.is-fullscreen .rp-link-graph__icon-minimize {
+    display: block;
+}
+
+/* Full-screen mode: the graph fills the viewport, above the WP admin UI.
+   top is offset by the WP admin bar height (32px desktop / 46px mobile) so
+   the toolbar inside the graph is not covered by it; when the admin bar is
+   hidden (auto-hide / fullscreen API) the variable falls back to 0. */
+.rp-link-graph.is-fullscreen {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 99990; /* Above the admin menu (99) and toolbar. */
+    border: none;
+    border-radius: 0;
+}
+
+/* Admin bar visible: push the graph below it. */
+.rp-link-graph.is-fullscreen {
+    --rp-admin-bar-height: 0px;
+}
+
+html.wp-toolbar .rp-link-graph.is-fullscreen {
+    top: 32px;
+    height: calc(100vh - 32px);
+}
+
+@media screen and (max-width: 782px) {
+    html.wp-toolbar .rp-link-graph.is-fullscreen {
+        top: 46px;
+        height: calc(100vh - 46px);
+    }
+}
+
+.rp-link-graph.is-fullscreen .rp-link-graph__viewport {
+    height: 100%;
+}
+
+/* ------------------------------------------------- dotted grid (in-SVG) */
+.rp-link-graph__grid {
+    pointer-events: none; /* Pan/zoom drag must pass through to the viewport. */
+}
+
+/* ------------------------------------------------- queue widget overlay */
+/* The dashboard queue widget re-rendered as a floating card on the top
+   inline-end corner of the graph. Drag/zoom events inside the card must not
+   reach the SVG viewport underneath. */
+.rp-link-graph__queue-overlay {
+    position: absolute;
+    top: 52px; /* Below the toolbar bar. */
+    inset-inline-end: 12px;
+    width: 260px;
+    padding: 12px 16px 8px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    cursor: default;
+    z-index: 5;
+    max-height: calc(100% - 64px);
+    overflow-y: auto;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+/* Hidden state driven by the pie-chart toolbar button. */
+.rp-link-graph__queue-overlay--hidden {
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.rp-link-graph__queue-overlay .rp-queue-widget {
+    font-size: 12px;
+}
+
+/* Compact the donut a little so the card stays slim. */
+.rp-link-graph__queue-overlay .rp-queue-widget__chart-wrap {
+    width: 180px;
+    margin-bottom: 8px;
+}
+
+.rp-link-graph__queue-overlay .rp-queue-widget__total {
+    font-size: 22px;
+}
+
+/* ------------------------------------------------- nodes */
+.rp-link-graph__node rect {
+    fill: #fff;
+    stroke: #dcdcde;
+    transition: fill 0.15s ease;
+}
+
+.rp-link-graph__node text {
+    font-size: 12px;
+    fill: #1d2327;
+    pointer-events: none;
+    direction: ltr;
+}
+
+.rp-link-graph__node {
+    transition: opacity 0.15s ease;
+}
+
+.rp-link-graph__node.is-dimmed {
+    opacity: 0.16;
+}
+
+.rp-link-graph__node--home .rp-link-graph__bubble {
+    fill: #1d2327;
+    stroke: #1d2327;
+}
+
+.rp-link-graph__node--page .rp-link-graph__bubble {
+    fill: #2271b1;
+    stroke: #135e96;
+    transition: fill 0.15s ease;
+}
+
+.rp-link-graph__home-icon {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.rp-link-graph__node--page {
+    cursor: default;
+}
+
+.rp-link-graph__node--link rect {
+    fill: #f6f7f7;
+    stroke: #e2e4e7;
+}
+
+.rp-link-graph__node--link text {
+    fill: #50575e;
+    font-size: 11px;
+}
+
+.rp-link-graph__dot--pending { fill: #f0b232; }
+.rp-link-graph__dot--error   { fill: #e05252; }
+.rp-link-graph__dot--ok      { fill: #43a58d; }
+
+.rp-link-graph__tooltip {
+    position: absolute;
+    z-index: 20;
+    max-width: 320px;
+    padding: 7px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    background: #1d2327;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.4;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.12s ease, visibility 0.12s ease;
+}
+
+.rp-link-graph__tooltip.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ------------------------------------------------- links */
+.rp-link-graph__link {
+    fill: none;
+    stroke: #dcdcde;
+    stroke-width: 1.5;
+    transition: opacity 0.15s ease;
+}
+
+.rp-link-graph__link.is-dimmed {
+    opacity: 0.12;
+}
+
+.rp-link-graph__link--pending { stroke: #f0b232; stroke-opacity: 0.75; }
+.rp-link-graph__link--error   { stroke: #e05252; stroke-opacity: 0.85; }
+.rp-link-graph__link--ok      { stroke: #43a58d; stroke-opacity: 0.7; }
+
+/* ------------------------------------------------- pre-loader spinner */
+.rp-link-graph__spinner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: #fff;
+    z-index: 2;
+}
+
+.rp-link-graph__spinner-circle {
+    width: 36px;
+    height: 36px;
+    border: 3px solid #dcdcde;
+    border-top-color: #2271b1;
+    border-radius: 50%;
+    animation: rp-link-graph-spin 0.8s linear infinite;
+}
+
+.rp-link-graph__spinner-label {
+    font-size: 13px;
+    color: #646970;
+}
+
+@keyframes rp-link-graph-spin {
+    to { transform: rotate(360deg); }
+}
